@@ -27,7 +27,7 @@
     "@repo/config": "workspace:*",
     "@types/node": "^25.9.9",
     "typescript": "^6.0.3",
-    "unpdf": "^2.2.1",
-    "vitest": "^5.1.1"
+    "unpdf": "^2.2.3",
+    "vitest": "^5.1.2"
   }
 }

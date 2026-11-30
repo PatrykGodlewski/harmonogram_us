@@ -20,10 +20,10 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
+    "@biomejs/biome": "^2.6.9",
     "@inlang/paraglide-js": "^2.29.3",
-    "@inlang/plugin-m-function-matcher": "^2.4.3",
-    "@inlang/plugin-message-format": "^4.6.0",
+    "@inlang/plugin-m-function-matcher": "^2.4.4",
+    "@inlang/plugin-message-format": "^4.6.2",
     "@repo/config": "workspace:*",
     "typescript": "^6.0.3"
   }
