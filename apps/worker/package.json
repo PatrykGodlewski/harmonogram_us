@@ -19,7 +19,7 @@
     "@repo/i18n": "workspace:*",
     "@repo/jobs": "workspace:*",
     "@repo/ui": "workspace:*",
-    "pg-boss": "^12.38.2"
+    "pg-boss": "^12.40.0"
   },
   "devDependencies": {
     "@repo/config": "workspace:*",
@@ -28,6 +28,6 @@
     "esbuild": "^0.28.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }
