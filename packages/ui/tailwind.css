@@ -94,6 +94,241 @@
 	--color-sidebar: var(--sidebar);
 }
 
+:root[data-appearance="university"] {
+	--manela: #f7fafc;
+	--navy: #18324b;
+	--green: #a7d9b3;
+	--lime: #c8e6d3;
+	--purple: #dce7f1;
+	--cream: #eaf0f6;
+	--slate: #45576a;
+	--radius: 0.25rem;
+}
+
+:root[data-appearance="university"] body,
+:root[data-appearance="university"] h1,
+:root[data-appearance="university"] h2 {
+	font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+:root.dark {
+	color-scheme: dark;
+	--background: #0b1220;
+	--foreground: #f8fafc;
+	--primary: #7dd3fc;
+	--primary-foreground: #0b1220;
+	--secondary: #1e293b;
+	--secondary-foreground: #f8fafc;
+	--muted: #1e293b;
+	--muted-foreground: #cbd5e1;
+	--accent: #334155;
+	--accent-foreground: #f8fafc;
+	--border: #475569;
+	--input: #64748b;
+	--ring: #7dd3fc;
+	--card: #111827;
+	--card-foreground: #f8fafc;
+	--popover: #111827;
+	--popover-foreground: #f8fafc;
+	--sidebar: #0f172a;
+	--sidebar-foreground: #f8fafc;
+	--sidebar-primary: #34d399;
+	--sidebar-primary-foreground: #052e16;
+	--sidebar-accent: #1e293b;
+	--sidebar-accent-foreground: #f8fafc;
+	--sidebar-border: #334155;
+	--sidebar-ring: #34d399;
+}
+
+:root.dark .bg-white,
+:root.dark .bg-manela,
+:root.dark .bg-cream,
+:root.dark .bg-purple {
+	background-color: var(--card);
+}
+
+:root.dark .bg-navy {
+	background-color: var(--sidebar);
+}
+
+:root.dark .bg-green,
+:root.dark .bg-lime {
+	background-color: #14532d;
+}
+
+:root.dark .bg-green-600 {
+	background-color: #166534;
+}
+
+:root.dark .bg-amber-500 {
+	background-color: #92400e;
+}
+
+:root.dark .text-navy,
+:root.dark .text-manela {
+	color: var(--foreground);
+}
+
+:root.dark .text-slate {
+	color: var(--muted-foreground);
+}
+
+:root.dark .text-green,
+:root.dark .text-lime {
+	color: #86efac;
+}
+
+:root.dark .border-navy {
+	border-color: var(--border);
+}
+
+:root.dark [class~="hover:bg-white"]:hover,
+:root.dark [class~="hover:bg-purple"]:hover {
+	background-color: var(--accent);
+}
+
+:root[data-contrast="high"] {
+	--background: #ffffff;
+	--foreground: #000000;
+	--primary: #000000;
+	--primary-foreground: #ffffff;
+	--secondary: #ffffff;
+	--secondary-foreground: #000000;
+	--muted: #ffffff;
+	--muted-foreground: #000000;
+	--accent: #ffffff;
+	--accent-foreground: #000000;
+	--border: #000000;
+	--input: #000000;
+	--ring: #000000;
+	--card: #ffffff;
+	--card-foreground: #000000;
+	--popover: #ffffff;
+	--popover-foreground: #000000;
+}
+
+:root[data-contrast="high"] .bg-manela,
+:root[data-contrast="high"] .bg-white,
+:root[data-contrast="high"] .bg-cream,
+:root[data-contrast="high"] .bg-purple,
+:root[data-contrast="high"] .bg-green,
+:root[data-contrast="high"] .bg-lime {
+	background-color: #ffffff !important;
+}
+
+:root[data-contrast="high"] .bg-navy {
+	background-color: #000000 !important;
+}
+
+:root[data-contrast="high"] .bg-green-600,
+:root[data-contrast="high"] .bg-amber-500 {
+	background-color: #ffffff !important;
+}
+
+:root[data-contrast="high"] .bg-green-600.text-white,
+:root[data-contrast="high"] .bg-amber-500.text-white {
+	color: #000000 !important;
+}
+
+:root[data-contrast="high"] .text-navy,
+:root[data-contrast="high"] .text-slate,
+:root[data-contrast="high"] .text-green,
+:root[data-contrast="high"] .text-lime {
+	color: #000000 !important;
+}
+
+:root[data-contrast="high"] .text-manela,
+:root[data-contrast="high"] .bg-navy.text-green {
+	color: #ffffff !important;
+}
+
+:root.dark[data-contrast="high"] {
+	color-scheme: dark;
+	--background: #000000;
+	--foreground: #ffffff;
+	--primary: #ffffff;
+	--primary-foreground: #000000;
+	--secondary: #000000;
+	--secondary-foreground: #ffffff;
+	--muted: #000000;
+	--muted-foreground: #ffffff;
+	--accent: #000000;
+	--accent-foreground: #ffffff;
+	--border: #ffffff;
+	--input: #ffffff;
+	--ring: #ffffff;
+	--card: #000000;
+	--card-foreground: #ffffff;
+	--popover: #000000;
+	--popover-foreground: #ffffff;
+}
+
+:root.dark[data-contrast="high"] .bg-manela,
+:root.dark[data-contrast="high"] .bg-white,
+:root.dark[data-contrast="high"] .bg-cream,
+:root.dark[data-contrast="high"] .bg-purple,
+:root.dark[data-contrast="high"] .bg-green,
+:root.dark[data-contrast="high"] .bg-lime {
+	background-color: #000000 !important;
+}
+
+:root.dark[data-contrast="high"] .bg-navy {
+	background-color: #000000 !important;
+}
+
+:root.dark[data-contrast="high"] .bg-green-600,
+:root.dark[data-contrast="high"] .bg-amber-500 {
+	background-color: #000000 !important;
+}
+
+:root.dark[data-contrast="high"] .bg-green-600.text-white,
+:root.dark[data-contrast="high"] .bg-amber-500.text-white {
+	color: #ffffff !important;
+}
+
+:root.dark[data-contrast="high"] .text-navy,
+:root.dark[data-contrast="high"] .text-slate,
+:root.dark[data-contrast="high"] .text-green,
+:root.dark[data-contrast="high"] .text-lime {
+	color: #ffffff !important;
+}
+
+:root.dark[data-contrast="high"] .text-manela,
+:root.dark[data-contrast="high"] .bg-navy.text-green {
+	color: #ffffff !important;
+}
+
+:root[data-contrast="high"] .border-navy {
+	border-color: currentColor;
+}
+
+:root[data-contrast="high"] :focus-visible {
+	outline: 3px solid currentColor !important;
+	outline-offset: 3px;
+}
+
+html[data-text-size="large"] {
+	font-size: 112.5%;
+}
+
+html[data-text-size="large"] [data-slot="badge"] {
+	max-width: 100%;
+	min-width: 0;
+	flex-shrink: 1;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after,
+html[data-motion="reduced"]::view-transition-group(*),
+html[data-motion="reduced"]::view-transition-old(*),
+html[data-motion="reduced"]::view-transition-new(*) {
+	scroll-behavior: auto !important;
+	animation: none !important;
+	transition-duration: 0.01ms !important;
+}
 
 @layer base {
 	body {

@@ -47,7 +47,7 @@ test("[F29] pomocnik od wejścia skanuje i odhacza, ale nie edytuje wydarzenia @
 	// The helper can scan and check people in
 	const helper = await panelAs(browser, `pomoc-${base}`, password);
 	await open(helper, adminUrl("/pl/events"));
-	const row = helper.getByRole("row").filter({ hasText: event.title });
+	const row = helper.getByRole("listitem").filter({ hasText: event.title });
 	await expect(row.getByRole("button", { name: "Edytuj" })).toHaveCount(0);
 	await open(helper, adminUrl(`/pl/events/${event.id}`));
 	await expect(

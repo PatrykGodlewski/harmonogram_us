@@ -14,16 +14,23 @@ import {
 	admin_organizers_title,
 	admin_section_overview,
 	admin_section_registrants,
+	admin_sections,
 	materials_title,
 	questions_title,
 	stats_title,
 } from "@repo/i18n/paraglide/messages";
 import { adminPageHead } from "@repo/router-utils/metadata/page-head";
 import { getAppErrorCode } from "@repo/ui/app-errors";
+import {
+	Tabs,
+	TabsContent,
+	TabsList,
+	TabsTrigger,
+} from "@repo/ui/components/tabs";
 import { noShowsCounted } from "@repo/ui/registrant-stats";
-import { cn } from "@repo/ui/utils";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 import { AgendaEditor } from "~/components/admin-event-detail/agenda-editor";
 import { EventStatsCard } from "~/components/admin-event-detail/event-stats-card";
@@ -33,10 +40,6 @@ import { MaterialsCard } from "~/components/admin-event-detail/materials-card";
 import { OrganizersCard } from "~/components/admin-event-detail/organizers-card";
 import { QuestionsCard } from "~/components/admin-event-detail/questions-card";
 import { RegistrantsList } from "~/components/admin-event-detail/registrants-list";
-import {
-	type PageSection,
-	SectionNav,
-} from "~/components/admin-event-detail/section-nav";
 import { SurveySummaryCard } from "~/components/admin-event-detail/survey-summary-card";
 import { formatMutationError } from "~/lib/format-mutation-error";
 
@@ -73,6 +76,23 @@ export const Route = createFileRoute("/_authenticated/events/$eventId")({
 });
 
 function AdminEventDetailPage() {
+	const [activeSection, setActiveSection] = useState("przeglad");
+	const [scrollTarget, setScrollTarget] = useState<string>();
+	useEffect(() => {
+		if (!scrollTarget) {
+			return;
+		}
+		document.getElementById(scrollTarget)?.scrollIntoView({
+			behavior: "smooth",
+			block: "start",
+		});
+		setScrollTarget(undefined);
+	}, [scrollTarget]);
+	const handleSectionChange = (next: string) => {
+		setActiveSection(next);
+		setScrollTarget(next);
+	};
+
 	const { eventId } = Route.useParams();
 	const view = Route.useSearch().agenda ?? "list";
 	const navigate = Route.useNavigate();
@@ -118,7 +138,7 @@ function AdminEventDetailPage() {
 	}
 
 	const canManage = event.access === "manage";
-	const sections: PageSection[] = [
+	const sections = [
 		{ id: "przeglad", label: admin_section_overview() },
 		{ id: "statystyki", label: stats_title() },
 		{ id: "zapisani", label: admin_section_registrants() },
@@ -130,57 +150,55 @@ function AdminEventDetailPage() {
 					{ id: "organizatorzy", label: admin_organizers_title() },
 				]
 			: []),
-	];
-	// On a phone the sections stack in order of use (registrants early); from lg up two columns.
-	const section = "scroll-mt-16";
+	] as const;
+	const sectionPanelClass = "hidden data-[state=active]:block scroll-mt-20";
 	return (
 		<div className="flex flex-col gap-6">
-			<SectionNav sections={sections} />
-			<div className="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-				<div className="contents lg:flex lg:flex-col lg:gap-8">
-					<div id="przeglad" className={cn(section, "order-1 lg:order-none")}>
-						<EventSummaryCard event={event} onChanged={handleChanged} />
-					</div>
-					<div id="statystyki" className={cn(section, "order-2 lg:order-none")}>
-						<EventStatsCard
-							registrants={registrants}
-							ended={noShowsCounted(event)}
-						/>
-					</div>
-					{canManage ? (
-						<div id="program" className={cn(section, "order-4 lg:order-none")}>
-							<AgendaEditor
-								eventId={event.id}
-								eventDate={new Date(event.date)}
-								agenda={event.agenda}
-								sessions={event.sessions}
-								options={filterOptions}
-								onChanged={handleChanged}
-								view={view}
-								onViewChange={handleViewChange}
-							/>
-						</div>
-					) : null}
-					{canManage ? (
-						<div
-							id="materialy"
-							className={cn(section, "order-5 lg:order-none")}
+			<Tabs
+				value={activeSection}
+				onValueChange={handleSectionChange}
+				className="gap-6"
+			>
+				<TabsList
+					aria-label={admin_sections()}
+					className="sticky top-0 z-30 -mx-6 -mt-6 border-navy bg-manela/95 px-6 py-2 backdrop-blur"
+				>
+					{sections.map((section) => (
+						<TabsTrigger
+							key={section.id}
+							value={section.id}
+							className="data-[state=active]:bg-lime"
 						>
-							<MaterialsCard
-								eventId={event.id}
-								agenda={event.agenda}
-								materials={event.materials}
-								files={event.files}
-								onChanged={handleChanged}
-							/>
-						</div>
-					) : null}
-				</div>
-				<div className="contents lg:flex lg:flex-col lg:gap-8">
-					<div
-						id="zapisani"
-						className={cn(section, "order-3 flex flex-col gap-8 lg:order-last")}
-					>
+							{section.label}
+						</TabsTrigger>
+					))}
+				</TabsList>
+				<TabsContent
+					id="przeglad"
+					value="przeglad"
+					forceMount
+					className={sectionPanelClass}
+				>
+					<EventSummaryCard event={event} onChanged={handleChanged} />
+				</TabsContent>
+				<TabsContent
+					id="statystyki"
+					value="statystyki"
+					forceMount
+					className={sectionPanelClass}
+				>
+					<EventStatsCard
+						registrants={registrants}
+						ended={noShowsCounted(event)}
+					/>
+				</TabsContent>
+				<TabsContent
+					id="zapisani"
+					value="zapisani"
+					forceMount
+					className={sectionPanelClass}
+				>
+					<div className="flex flex-col gap-8">
 						{canManage ? <GroupsList groups={groups} /> : null}
 						<RegistrantsList
 							mode={canManage ? "manage" : "checkin"}
@@ -191,29 +209,63 @@ function AdminEventDetailPage() {
 							onChanged={handleChanged}
 						/>
 					</div>
-					{canManage ? (
-						<div
-							id="pytania"
-							className={cn(
-								section,
-								"order-6 flex flex-col gap-8 lg:order-none",
-							)}
+				</TabsContent>
+				{canManage ? (
+					<>
+						<TabsContent
+							id="program"
+							value="program"
+							forceMount
+							className={sectionPanelClass}
 						>
-							<QuestionsCard eventId={event.id} form="registration" />
-							<QuestionsCard eventId={event.id} form="survey" />
-							<SurveySummaryCard eventId={event.id} />
-						</div>
-					) : null}
-					{canManage ? (
-						<div
+							<AgendaEditor
+								eventId={event.id}
+								eventDate={new Date(event.date)}
+								agenda={event.agenda}
+								sessions={event.sessions}
+								options={filterOptions}
+								onChanged={handleChanged}
+								view={view}
+								onViewChange={handleViewChange}
+							/>
+						</TabsContent>
+						<TabsContent
+							id="materialy"
+							value="materialy"
+							forceMount
+							className={sectionPanelClass}
+						>
+							<MaterialsCard
+								eventId={event.id}
+								agenda={event.agenda}
+								materials={event.materials}
+								files={event.files}
+								onChanged={handleChanged}
+							/>
+						</TabsContent>
+						<TabsContent
+							id="pytania"
+							value="pytania"
+							forceMount
+							className={sectionPanelClass}
+						>
+							<div className="flex flex-col gap-8">
+								<QuestionsCard eventId={event.id} form="registration" />
+								<QuestionsCard eventId={event.id} form="survey" />
+								<SurveySummaryCard eventId={event.id} />
+							</div>
+						</TabsContent>
+						<TabsContent
 							id="organizatorzy"
-							className={cn(section, "order-7 lg:order-first")}
+							value="organizatorzy"
+							forceMount
+							className={sectionPanelClass}
 						>
 							<OrganizersCard eventId={event.id} />
-						</div>
-					) : null}
-				</div>
-			</div>
+						</TabsContent>
+					</>
+				) : null}
+			</Tabs>
 		</div>
 	);
 }

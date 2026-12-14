@@ -6,10 +6,10 @@ import {
 } from "@repo/db/queries/event-organizers";
 import { getEventRegistrants } from "@repo/db/queries/event-registrations";
 import {
+	getAdminEventPage,
 	getEventAccess,
 	getEventById,
 	getEventFilterOptions,
-	getEventPage,
 } from "@repo/db/queries/events";
 import { listGroupsForEvent } from "@repo/db/queries/groups";
 import {
@@ -17,7 +17,7 @@ import {
 	getEventLocations,
 	getEventTypes,
 } from "@repo/db/queries/lookups";
-import { keepPreviousData, queryOptions } from "@tanstack/react-query";
+import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { adminMiddleware } from "../auth/admin-middleware";
 import { assertCanCheckIn, assertCanManageEvent } from "../auth/event-access";
@@ -25,6 +25,7 @@ import { panelQueryFn } from "../auth/panel-middleware";
 import { appError } from "../errors";
 import {
 	ADMIN_EVENT_PAGE_SIZE,
+	type AdminEventsQuery,
 	adminEventIdSchema,
 	adminEventsQuerySchema,
 } from "./schemas";
@@ -53,14 +54,16 @@ export const fetchAdminEventsServer = panelQueryFn
 			listManagedEventIds(context.user, "manager"),
 		]);
 		// A page, not everything: an installation collects thousands of events.
-		const page = await getEventPage(
+		const page = await getAdminEventPage(
 			{
 				audience: { kind: "manage" },
 				sortOrder: data.sortOrder,
+				statusFilter: data.statusFilter,
 				...(data.search ? { search: data.search } : {}),
 				...(managed === "all" ? {} : { ids: managed }),
 			},
-			data.limit,
+			ADMIN_EVENT_PAGE_SIZE,
+			(data.page - 1) * ADMIN_EVENT_PAGE_SIZE,
 		);
 		// Helpers see their events but can't edit them: the list hides those actions.
 		return {
@@ -72,19 +75,30 @@ export const fetchAdminEventsServer = panelQueryFn
 		};
 	});
 
-export const adminEventsQueryOptions = (
-	limit: number = ADMIN_EVENT_PAGE_SIZE,
+export const adminEventsQueryOptions = ({
+	page = 1,
 	search = "",
-	sortOrder: "asc" | "desc" = "desc",
-) =>
+	sortOrder = "desc",
+	statusFilter = "all",
+}: Partial<AdminEventsQuery> = {}) =>
 	queryOptions({
-		queryKey: ["admin", "events", sortOrder, limit, search] as const,
+		queryKey: [
+			"admin",
+			"events",
+			sortOrder,
+			statusFilter,
+			page,
+			search,
+		] as const,
 		queryFn: () =>
 			fetchAdminEventsServer({
-				data: { sortOrder, limit, ...(search ? { search } : {}) },
+				data: {
+					page,
+					sortOrder,
+					statusFilter,
+					...(search ? { search } : {}),
+				},
 			}),
-		// Keep the rows on screen while "show more" loads the longer page.
-		placeholderData: keepPreviousData,
 	});
 
 export const fetchAdminEventTypesServer = adminQueryFn.handler(async () =>

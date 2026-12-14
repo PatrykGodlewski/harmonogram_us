@@ -96,7 +96,7 @@
         "tooling/e2e/tests/f8-piksele.spec.ts",
         "tooling/e2e/tests/f8-wyglad.spec.ts"
       ],
-      "lastTouched": "8a7baed",
+      "lastTouched": "5a2b91c",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -416,7 +416,16 @@
       "spec": null,
       "status": null,
       "totalTasks": 34
+    },
+    "F37": {
+      "e2e": [],
+      "lastTouched": null,
+      "openTasks": 0,
+      "plans": [],
+      "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
+      "status": "w trakcie (14.12): testy akceptacyjne F37 przechodzą; pełne E2E repozytorium nadal ma 59 błędów",
+      "totalTasks": 0
     }
   },
-  "revision": "8a7baed"
+  "revision": "5a2b91c"
 }

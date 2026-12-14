@@ -1,0 +1,51 @@
+# Wygląd i dostępność (F37) — plan implementacji
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans (inline; repo workflow: one ledger, inline execution, final fresh-context review). Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Cel:** Dodać użytkownikom obu aplikacji opcjonalny motyw uczelniany, ustawienia trybu kolorów i trzy preferencje dostępności, zachowując obecną identyfikację jako domyślną.
+
+**Architektura:** Wspólny pakiet `@repo/ui` udostępnia typowane preferencje, walidację, lokalny provider i panel ustawień. Provider działa po stronie klienta, zapisuje preferencje pod jednym kluczem `localStorage` dla danej aplikacji i ustawia atrybuty na `<html>`. Wspólne tokeny CSS w `tailwind.css` mapują atrybuty na paletę, fonty, kontrast, skalę tekstu i ruch. Rooty aplikacji publicznej i admina obejmują dostarczonym providerem ich UI; kontrolka jest w nagłówkach i zalogowanym pasku narzędzi panelu.
+
+**Technologie:** React, TypeScript, Tailwind CSS 4, Vitest, Playwright, Paraglide.
+
+**Spec:** `docs/superpowers/specs/2026-12-14-wyglad-dostepnosc-design.md`
+
+## Global Constraints
+
+- The feature requires a passing Playwright test named `[F37] …` (`tooling/e2e/tests/f37-wyglad-dostepnosc.spec.ts`), written first with observed failure.
+- UI text goes into both `packages/i18n/messages/{pl,en}.json`, then `pnpm messages:compile`; replace the `scaffold_f37_placeholder` keys.
+- Conventional Commits, concise imperative description; path-scoped `git add` only.
+- Do not read `.env`; do not edit generated route trees or Paraglide output.
+
+## Review Focus
+
+1. Make invalid persisted values fall back predictably without hiding storage errors.
+2. Verify dark and high-contrast variants against both design tokens and components that use fixed Tailwind colors.
+3. Keep the public and admin controls keyboard-accessible and usable at 360 px.
+
+---
+
+### Task 1: Ustawienia wyglądu i dostępności
+
+Requirements: F37 — spełnić kryteria akceptacji z `docs/superpowers/specs/2026-12-14-wyglad-dostepnosc-design.md`.
+Acceptance: preferencje zmieniają wygląd natychmiast i przetrwają odświeżenie; kontrolki są dostępne w obu aplikacjach; systemowy tryb kolorów i ustawienie reduced motion respektują preferencje OS; niepoprawne dane nie psują renderowania.
+Files/interfaces: `packages/ui/src/appearance-preferences.ts`, wspólne komponenty provider/dialog, `packages/ui/tailwind.css`, rooty `apps/web` i `apps/admin`, wspólne nagłówki, oba pliki wiadomości Paraglide.
+Tests: `packages/ui/test/appearance-preferences.test.ts`; `tooling/e2e/tests/f37-wyglad-dostepnosc.spec.ts` (`[F37] …` w projektach `komputer` i `telefon`).
+Verification: `pnpm --filter @repo/ui exec vitest run test/appearance-preferences.test.ts`; `pnpm messages:compile`; Biome i typecheck dla UI, web, admin i e2e; właściwy build; Playwright przez `tooling/scripts/e2e.sh run tests/f37-wyglad-dostepnosc.spec.ts`.
+
+- [x] Write the acceptance/regression test and observe the expected failure. The first focused unit-test run failed because the preference module did not yet exist. Initial Playwright attempts were blocked by missing browser/E2E configuration; the final focused run passed.
+- [x] Implement typed preference parsing, client-side storage/provider and accessible controls.
+- [x] Implement palette, dark mode and accessibility CSS; verify contrast for the chosen colors.
+- [x] Run relevant checks, review/simplify, rerun affected checks.
+- [x] Verify the deliverable and update plan/spec evidence.
+
+## Verification summary
+
+- Verified: 2026-12-14, local worktree at `5a2b91c` plus uncommitted changes.
+- Scope: appearance preferences work in the public app and admin, persist across reloads, respect system color scheme and reduced motion, and support high contrast, larger text and 320 px reflow.
+- Acceptance: `[F37]` participant and organizer flows in `tooling/e2e/tests/f37-wyglad-dostepnosc.spec.ts`; `pnpm.cmd --filter e2e e2e tests/f37-wyglad-dostepnosc.spec.ts --workers=1` — 4/4 passed across `komputer` and `telefon`.
+- Checks: `pnpm.cmd --filter @repo/ui test` — 11 files / 100 tests passed; typechecks for `@repo/ui`, `web`, `admin` and `e2e` passed; targeted Biome check passed for 12 files; `pnpm.cmd --filter web build` and `pnpm.cmd --filter admin build` passed.
+- Full E2E: `pnpm.cmd --filter e2e e2e --workers=4 --reporter=dot` — 193 passed, 59 failed, 1 skipped (exit 1). Failures span other feature suites; F8 also reports an invalid ARIA reference on an event-detail tab and no visible focus on its tab panel. These are outside the F37 files and were not changed here. The F37 focused spec passed independently.
+- Review: direct self-review of the preference parser/provider, controls, CSS, app integration and acceptance test. No independent reviewer was run.
+- Rulings: on Windows, the e2e migration shell assignment was run separately with PowerShell against the isolated E2E database. A temporary Compose override supplied test-only service configuration and was removed after verification; no development database was used.
+- Status: F37 acceptance is verified. Repository-wide E2E remains red, so this does not certify the full repository or establish merge readiness; investigate the unrelated suite failures separately.

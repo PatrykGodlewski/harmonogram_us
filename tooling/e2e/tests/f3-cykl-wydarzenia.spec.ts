@@ -115,12 +115,12 @@ test("[F3] pełny cykl: admin tworzy, uczestnik się zapisuje, wydarzenie się k
 	await page.getByLabel("Szukaj wydarzenia").fill(toDelete.title);
 	page.once("dialog", (dialog) => void dialog.accept());
 	await page
-		.getByRole("row")
+		.getByRole("listitem")
 		.filter({ hasText: toDelete.title })
 		.getByRole("button", { name: "Usuń" })
 		.click();
 	await expect(
-		page.getByRole("row").filter({ hasText: toDelete.title }),
+		page.getByRole("listitem").filter({ hasText: toDelete.title }),
 	).toHaveCount(0);
 
 	// Then it disappears from the participant's account and its page says it's gone
