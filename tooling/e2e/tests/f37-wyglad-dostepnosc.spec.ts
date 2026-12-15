@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { expect, type Page, test } from "@playwright/test";
-import { expectAccessibleOverlay } from "../fixtures/a11y";
+import { expectAccessibleOverlay, tabTo } from "../fixtures/a11y";
 import { adminUrl, signInAsAdmin } from "../fixtures/auth";
 import { createTestUser, uniqueEmail } from "../fixtures/data";
 import { open } from "../fixtures/navigation";
@@ -20,18 +20,59 @@ test("[F37] uczestnik zmienia motyw i ustawienia dostępności @uczestnik", asyn
 	const initialFont = await page
 		.locator("body")
 		.evaluate((body) => getComputedStyle(body).fontFamily);
-	await page.getByRole("button", { name: "Ustawienia wyglądu" }).click();
+	const appearanceButton = page.getByRole("button", {
+		name: "Ustawienia wyglądu",
+	});
+	await appearanceButton.hover();
+	await expect
+		.poll(() =>
+			appearanceButton.evaluate((element) => getComputedStyle(element).cursor),
+		)
+		.toBe("pointer");
+	const localeButton = page.getByRole("button", { name: /Język:/ });
+	await localeButton.hover();
+	await expect
+		.poll(() =>
+			localeButton.evaluate((element) => getComputedStyle(element).cursor),
+		)
+		.toBe("pointer");
+	await appearanceButton.click();
 
 	const settings = page.getByRole("dialog", { name: "Wygląd i dostępność" });
 	await expect(settings).toBeVisible();
 	await expectAccessibleOverlay(page, "ustawienia wyglądu");
+	await expect
+		.poll(() =>
+			page.evaluate(() =>
+				["aria-labelledby", "aria-describedby", "aria-controls"].flatMap(
+					(attribute) =>
+						[...document.querySelectorAll("*")].flatMap((element) =>
+							(element.getAttribute(attribute) ?? "")
+								.split(/\s+/)
+								.filter((id) => id && !document.getElementById(id))
+								.map((id) => ({ attribute, id })),
+						),
+				),
+			),
+		)
+		.toEqual([]);
+	await tabTo(page, "Close");
 
 	const body = page.locator("body");
-	await selectOption(page, "Paleta i krój pisma", "Uczelniany");
+	await selectOption(page, "Motyw wyglądu", "Granatowy");
 	await selectOption(page, "Tryb kolorów", "Ciemny");
 	const darkBackground = await body.evaluate(
 		(element) => getComputedStyle(element).backgroundColor,
 	);
+	await expect
+		.poll(() =>
+			page.evaluate(() =>
+				getComputedStyle(document.documentElement)
+					.getPropertyValue("--background")
+					.trim(),
+			),
+		)
+		.toBe("#0b1624");
 	await settings.getByRole("switch", { name: "Wysoki kontrast" }).click();
 	await settings.getByRole("switch", { name: "Większy tekst" }).click();
 	await settings.getByRole("switch", { name: "Ogranicz animacje" }).click();
@@ -61,7 +102,12 @@ test("[F37] uczestnik zmienia motyw i ustawienia dostępności @uczestnik", asyn
 		.poll(() =>
 			body.evaluate((element) => getComputedStyle(element).fontFamily),
 		)
-		.not.toBe(initialFont);
+		.toBe(initialFont);
+	await expect
+		.poll(() =>
+			settings.evaluate((element) => getComputedStyle(element).borderRadius),
+		)
+		.toBe("0px");
 	await expect
 		.poll(() =>
 			root.evaluate((element) =>
@@ -117,7 +163,7 @@ test("[F37] organizator ma te same ustawienia wyglądu w panelu @organizator", a
 	await page.getByRole("button", { name: "Ustawienia wyglądu" }).click();
 
 	const settings = page.getByRole("dialog", { name: "Wygląd i dostępność" });
-	await selectOption(page, "Paleta i krój pisma", "Uczelniany");
+	await selectOption(page, "Motyw wyglądu", "Granatowy");
 	await expect(page.locator("html")).toHaveAttribute(
 		"data-appearance",
 		"university",

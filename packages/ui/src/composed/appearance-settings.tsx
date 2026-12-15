@@ -1,7 +1,7 @@
 "use client";
 
 import * as m from "@repo/i18n/paraglide/messages";
-import { AccessibilityIcon } from "lucide-react";
+import { PaletteIcon } from "lucide-react";
 import { Button } from "../components/button";
 import {
 	Dialog,
@@ -36,16 +36,13 @@ export function AppearanceSettings() {
 					aria-label={m.appearance_settings_button()}
 					title={m.appearance_settings_button()}
 				>
-					<AccessibilityIcon aria-hidden className="size-4" />
+					<PaletteIcon aria-hidden className="size-4" />
 				</Button>
 			</DialogTrigger>
-			<DialogContent
-				className="max-h-[calc(100dvh-2rem)] gap-5 overflow-y-auto sm:max-w-md"
-				aria-describedby="appearance-settings-description"
-			>
+			<DialogContent className="max-h-[calc(100dvh-2rem)] gap-5 overflow-y-auto sm:max-w-md">
 				<DialogHeader>
 					<DialogTitle>{m.appearance_settings_title()}</DialogTitle>
-					<DialogDescription id="appearance-settings-description">
+					<DialogDescription>
 						{m.appearance_settings_description()}
 					</DialogDescription>
 				</DialogHeader>
@@ -160,7 +157,7 @@ function PreferenceSwitch({ checked, label, onChange }: PreferenceSwitchProps) {
 				aria-checked={checked}
 				aria-label={label}
 				onClick={() => onChange(!checked)}
-				className="relative h-6 w-11 shrink-0 rounded-full border border-border bg-muted transition-colors before:absolute before:top-1 before:left-1 before:size-4 before:rounded-full before:bg-foreground before:transition-transform aria-checked:bg-primary aria-checked:before:bg-primary-foreground aria-checked:before:translate-x-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+				className="relative h-6 w-11 shrink-0 cursor-pointer rounded-full border border-border bg-muted transition-colors before:absolute before:top-1 before:left-1 before:size-4 before:rounded-full before:bg-foreground before:transition-transform aria-checked:bg-primary aria-checked:before:bg-primary-foreground aria-checked:before:translate-x-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 			/>
 		</div>
 	);

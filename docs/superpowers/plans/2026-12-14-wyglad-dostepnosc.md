@@ -39,6 +39,12 @@ Verification: `pnpm --filter @repo/ui exec vitest run test/appearance-preference
 - [x] Run relevant checks, review/simplify, rerun affected checks.
 - [x] Verify the deliverable and update plan/spec evidence.
 
+**Rewizja 15 grudnia 2026:** nazwy motywów zmieniono na „Domyślny” i „Granatowy”, granatowy wariant nie zmienia już kroju pisma ani nie dodaje zaokrągleń, a kontrolka wyglądu używa ikony palety zamiast symbolu dostępności. Zmieniono wskaźnik kursora na `pointer` dla przycisków ustawień i języka. Większy tekst pozostaje użytkowniczą preferencją aplikacji.
+
+**Poprawka 15 grudnia 2026:** ciemny tryb granatowego motywu został rozdzielony od ciemnego trybu domyślnego. Granatowy wariant ustawia granatowe tło, karty, paski boczne i wyróżnienia zamiast zielonych powierzchni.
+
+**Audyt dostępności 15 grudnia 2026:** naprawiono podwójne powiązanie `aria-describedby` okna ustawień — jawny identyfikator zastąpiono automatycznym powiązaniem `DialogDescription`. W przeglądarce granatowy motyw nie miał pozostałych broken ARIA reference; axe nie zgłosił naruszeń WCAG 2/2.1/2.2 A/AA dla audytowanego okna, a przejścia Tab pokazały widoczny focus na elementach sterujących.
+
 ## Verification summary
 
 - Verified: 2026-12-14, local worktree at `5a2b91c` plus uncommitted changes.

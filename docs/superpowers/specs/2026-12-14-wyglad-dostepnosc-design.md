@@ -9,7 +9,11 @@ Dać uczestnikom i organizatorom możliwość dopasowania wyglądu w aplikacji p
 ## Decyzje
 
 - Obecna paleta i fonty pozostają wartościami domyślnymi.
-- Opcjonalny motyw uczelniany używa spokojnej, neutralnej palety i systemowego kroju pisma.
+- Motyw domyślny nazywa się „Domyślny”, a alternatywa — „Granatowy”.
+- Opcjonalny motyw granatowy używa spokojnej, niebiesko-granatowej palety bez zmiany kroju pisma.
+- Motyw granatowy usuwa zaokrąglenia z powierzchni i etykiet; zaokrąglenie przełączników pozostaje czytelnym elementem sterującym.
+- W ciemnym trybie granatowy motyw używa granatowych tła, powierzchni i wyróżnień; ciemna zieleń pozostaje barwą ciemnego trybu domyślnego.
+- Większy tekst pozostaje opcją strony, a systemowe przybliżenie przeglądarki jest nadal wspierane.
 - Tryb kolorów ma opcje jasny, ciemny i zgodny z ustawieniem systemu.
 - Ustawienia dostępności obejmują wysoki kontrast, większy tekst i ograniczenie ruchu. Ustawienie ruchu respektuje również `prefers-reduced-motion`.
 - Kontrolka jest dostępna z nagłówka publicznej strony, nagłówka logowania do panelu i paska narzędzi panelu po zalogowaniu.
