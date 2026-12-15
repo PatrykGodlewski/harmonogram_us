@@ -26,7 +26,7 @@ const openTelemetryApiEsm = createRequire(
 	.resolve("@opentelemetry/api")
 	.replace(/index\.cjs$/, "index.mjs");
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
 	envDir: workspaceRoot,
 	resolve: {
 		tsconfigPaths: true,
@@ -51,6 +51,10 @@ export default defineConfig({
 			// web and admin dev servers compile into the same outdir at the same time: cleaning it
 			// races (one deletes while the other writes) and leaves the messages empty.
 			cleanOutdir: false,
+			// Paraglide 3 builds default to virtual modules that only Vite resolves; the worker imports
+			// the same compiled messages from disk, so builds keep the physical layout the CLI writes.
+			outputStructure:
+				command === "build" ? "message-modules" : "locale-modules",
 		}),
 		// Entries are found by name in src/: server.ts (Paraglide-wrapped handler) and start.ts (global middleware).
 		tanstackStart(),
@@ -66,4 +70,4 @@ export default defineConfig({
 			allow: [workspaceRoot],
 		},
 	},
-});
+}));
