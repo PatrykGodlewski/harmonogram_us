@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { registerForEvent } from "@repo/db/queries/event-registrations";
 import { adminUrl, signInAsAdmin, signInByEmail } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 /** A real 2×2 PNG, so the page can show it. */
 const PNG = Buffer.from(
@@ -32,6 +32,7 @@ test("[F18] organizator opisuje punkt programu jak w programie festiwalu @organi
 	});
 	await signInAsAdmin(page, email, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Program");
 
 	await page
 		.getByRole("region", { name: "Program" })

@@ -6,7 +6,7 @@ import { expectAccessible } from "../fixtures/a11y";
 import { adminUrl, signInAsAdmin } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
 import { latestMessageTo } from "../fixtures/mailpit";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 /** A small PDF-like file with random content, so a match proves the same bytes came back. */
 function pdf(name: string) {
@@ -53,6 +53,7 @@ test("[F14] organizator dodaje plik i link, uczestnik pobiera ten sam plik @orga
 	page,
 }, testInfo) => {
 	const event = await organizerOf(page, testInfo);
+	await openEventSection(page, "Materiały");
 	const materials = page.getByRole("region", { name: "Materiały" });
 	const file = pdf("Program żółć.pdf");
 
@@ -128,6 +129,7 @@ test("[F14] plik szkicu nie jest dostępny publicznie @organizator", async ({
 	page,
 }, testInfo) => {
 	const event = await organizerOf(page, testInfo, { status: "draft" });
+	await openEventSection(page, "Materiały");
 	const materials = page.getByRole("region", { name: "Materiały" });
 	const file = pdf("szkic.pdf");
 	await materials.getByLabel("Plik", { exact: true }).setInputFiles(file);
@@ -151,6 +153,7 @@ test("[F14] plik wydarzenia dla zalogowanych prowadzi do logowania i z powrotem 
 	page,
 }, testInfo) => {
 	await organizerOf(page, testInfo, { visibility: "authenticated" });
+	await openEventSection(page, "Materiały");
 	const materials = page.getByRole("region", { name: "Materiały" });
 	const file = pdf("dla-zalogowanych.pdf");
 	await materials.getByLabel("Plik", { exact: true }).setInputFiles(file);
@@ -202,6 +205,7 @@ test("[F19] wystąpienie z prelegentem i plikiem jest na stronie wydarzenia @org
 	const event = await organizerOf(page, testInfo, {
 		agenda: [{ title: "Referat o grafenie" }],
 	});
+	await openEventSection(page, "Program");
 	await page
 		.getByRole("listitem")
 		.filter({ hasText: "Referat o grafenie" })
@@ -213,6 +217,7 @@ test("[F19] wystąpienie z prelegentem i plikiem jest na stronie wydarzenia @org
 	await dialog.getByRole("button", { name: "Zapisz" }).click();
 	await expect(dialog).toBeHidden();
 
+	await openEventSection(page, "Materiały");
 	const materials = page.getByRole("region", { name: "Materiały" });
 	const file = pdf("grafen-slajdy.pdf");
 	await materials.getByLabel("Plik", { exact: true }).setInputFiles(file);

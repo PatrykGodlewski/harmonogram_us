@@ -1,5 +1,16 @@
 import { env as clientEnv } from "@repo/env/client";
-import { and, asc, desc, eq, ilike, inArray, max, ne, sql } from "drizzle-orm";
+import {
+	and,
+	asc,
+	desc,
+	eq,
+	ilike,
+	inArray,
+	max,
+	ne,
+	type SQL,
+	sql,
+} from "drizzle-orm";
 import { db, type TransactionClient } from "../client";
 import { type AgendaMaterial, agendaItems } from "../schema/agenda";
 import {
@@ -61,6 +72,7 @@ export type EventFilters = {
 	/** Events starting today, or within the next 7 or 30 days (installation time zone). */
 	whenFilter?: "all" | "today" | "7d" | "30d";
 	modeFilter?: "all" | AttendanceMode;
+	statusFilter?: "all" | "draft" | "published" | "ended" | "cancelled";
 };
 
 const WHEN_DAYS = { today: 1, "7d": 7, "30d": 30 } as const;
@@ -151,6 +163,7 @@ export async function getEventFilterOptions(): Promise<EventFilterOptions> {
 }
 
 export type EventPage = { events: EventWithRelations[]; hasMore: boolean };
+export type AdminEventPage = EventPage & { totalCount: number };
 
 /** The first `limit` events matching the filters, and whether there are more (the public list). */
 export async function getEventPage(
@@ -161,12 +174,34 @@ export async function getEventPage(
 	return { events: rows.slice(0, limit), hasMore: rows.length > limit };
 }
 
-async function queryEvents(
+/** A numbered panel page and total matching count; public event refreshes do not pay for this count. */
+export async function getAdminEventPage(
 	filters: EventFilters,
-	eventId?: string,
-	limit?: number,
-): Promise<EventWithRelations[]> {
-	const conditions = [];
+	limit: number,
+	offset: number,
+): Promise<AdminEventPage> {
+	const conditions = eventConditions(filters);
+	const [countRows, rows] = await Promise.all([
+		db
+			.select({ totalCount: sql<number>`count(*)::int` })
+			.from(events)
+			.innerJoin(eventTypes, eq(events.typeId, eventTypes.id))
+			.leftJoin(eventLocations, eq(events.locationId, eventLocations.id))
+			.leftJoin(eventFaculties, eq(events.facultyId, eventFaculties.id))
+			.where(conditions.length > 0 ? and(...conditions) : undefined),
+		queryEvents(filters, undefined, limit, offset),
+	]);
+	const totalCount = countRows[0]?.totalCount ?? 0;
+
+	return {
+		events: rows,
+		hasMore: offset + rows.length < totalCount,
+		totalCount,
+	};
+}
+
+function eventConditions(filters: EventFilters, eventId?: string): SQL[] {
+	const conditions: SQL[] = [];
 
 	if (filters.audience.kind === "public") {
 		conditions.push(ne(events.status, "draft"));
@@ -185,25 +220,25 @@ async function queryEvents(
 		conditions.push(eq(events.id, eventId));
 	}
 
-	if (filters?.ids) {
+	if (filters.ids) {
 		conditions.push(
 			filters.ids.length > 0 ? inArray(events.id, filters.ids) : sql`false`,
 		);
 	}
 
-	if (filters?.search) {
+	if (filters.search) {
 		conditions.push(ilike(events.title, `%${filters.search}%`));
 	}
 
-	if (filters?.locationFilter && filters.locationFilter !== "all") {
+	if (filters.locationFilter && filters.locationFilter !== "all") {
 		conditions.push(eq(eventLocations.slug, filters.locationFilter));
 	}
 
-	if (filters?.facultyFilter && filters.facultyFilter !== "all") {
+	if (filters.facultyFilter && filters.facultyFilter !== "all") {
 		conditions.push(eq(eventFaculties.slug, filters.facultyFilter));
 	}
 
-	if (filters?.eventTypeFilter && filters.eventTypeFilter !== "all") {
+	if (filters.eventTypeFilter && filters.eventTypeFilter !== "all") {
 		conditions.push(eq(eventTypes.slug, filters.eventTypeFilter));
 	}
 
@@ -220,6 +255,38 @@ async function queryEvents(
 			sql`${events.date} < ((${today} + make_interval(days => ${WHEN_DAYS[filters.whenFilter]})) AT TIME ZONE ${zone})`,
 		);
 	}
+
+	switch (filters.statusFilter) {
+		case "draft":
+			conditions.push(eq(events.status, "draft"));
+			break;
+		case "published":
+			conditions.push(
+				eq(events.status, "published"),
+				sql`${effectiveEventEndSql(sql`"events"`)} > now()`,
+			);
+			break;
+		case "ended":
+			conditions.push(
+				eq(events.status, "published"),
+				sql`${effectiveEventEndSql(sql`"events"`)} <= now()`,
+			);
+			break;
+		case "cancelled":
+			conditions.push(eq(events.status, "cancelled"));
+			break;
+	}
+
+	return conditions;
+}
+
+async function queryEvents(
+	filters: EventFilters,
+	eventId?: string,
+	limit?: number,
+	offset?: number,
+): Promise<EventWithRelations[]> {
+	const conditions = eventConditions(filters, eventId);
 
 	// The id breaks ties, so pages stay stable for events at the same time.
 	const order =
@@ -280,7 +347,8 @@ async function queryEvents(
 		.leftJoin(eventSeatCounts, eq(events.id, eventSeatCounts.eventId))
 		.where(conditions.length > 0 ? and(...conditions) : undefined)
 		.orderBy(...order)
-		.limit(limit ?? Number.MAX_SAFE_INTEGER);
+		.limit(limit ?? Number.MAX_SAFE_INTEGER)
+		.offset(offset ?? 0);
 
 	return rows.map(({ seatsRemainingFromCounts, ...row }) => ({
 		...row,
