@@ -47,7 +47,7 @@
         "tooling/e2e/tests/f4-lista-jedno-ladowanie.spec.ts",
         "tooling/e2e/tests/f4-lista-wydarzen.spec.ts"
       ],
-      "lastTouched": "8bbe8d6",
+      "lastTouched": "67a11ba",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -60,7 +60,7 @@
         "tooling/e2e/tests/f5-moje-zapisy.spec.ts",
         "tooling/e2e/tests/f5-zapisy.spec.ts"
       ],
-      "lastTouched": "da2dfe4",
+      "lastTouched": "67a11ba",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -95,9 +95,10 @@
       "e2e": [
         "tooling/e2e/tests/f8-dostepnosc.spec.ts",
         "tooling/e2e/tests/f8-piksele.spec.ts",
+        "tooling/e2e/tests/f8-ruch.spec.ts",
         "tooling/e2e/tests/f8-wyglad.spec.ts"
       ],
-      "lastTouched": "02b5784",
+      "lastTouched": "67a11ba",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -119,7 +120,7 @@
       "e2e": [
         "tooling/e2e/tests/f10-pytania.spec.ts"
       ],
-      "lastTouched": "be82360",
+      "lastTouched": "67a11ba",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -432,5 +433,5 @@
       "totalTasks": 5
     }
   },
-  "revision": "02b5784"
+  "revision": "67a11ba"
 }

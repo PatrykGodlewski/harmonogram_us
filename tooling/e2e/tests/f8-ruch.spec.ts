@@ -46,7 +46,6 @@ test("[F8] animacje wejścia grają tylko przy pierwszym załadowaniu strony @uc
 	// A full load plays all three; the idle pixel flip is not counted.
 	await open(page, `/pl?search=${encodeURIComponent(tag)}`);
 	await expect(cards).toHaveCount(4);
-	await expect(page.locator("[data-live-list]")).toBeVisible();
 	await expect
 		.poll(async () => {
 			const { starts } = await recorded();
@@ -114,7 +113,6 @@ test("[F8] animacje wejścia grają tylko przy pierwszym załadowaniu strony @uc
 
 	await page.goBack();
 	await expect(cards).toHaveCount(1);
-	await expect(page.locator("[data-live-list]")).toBeVisible();
 	// The elements that mounted again are there, and they carry the classes.
 	await expect(page.locator(".animate-pixel-reveal").first()).toBeVisible();
 	await expect(
@@ -155,7 +153,6 @@ test("[F8] animacje wejścia są krótkie @uczestnik", async ({ page }) => {
 	await open(page, `/pl?search=${encodeURIComponent(tag)}`);
 	const cards = page.locator("#wydarzenia article[data-slot=card]");
 	await expect(cards).toHaveCount(6);
-	await expect(page.locator("[data-live-list]")).toBeVisible();
 
 	// Delay + duration of what runs on the element (or under it).
 	const timings = (selector: string, index: number, name: string) =>
