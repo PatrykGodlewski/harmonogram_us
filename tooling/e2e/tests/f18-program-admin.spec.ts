@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { adminUrl, signInAsAdmin } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 test("[F18] admin widzi program w widoku kalendarza", async ({
 	page,
@@ -20,6 +20,7 @@ test("[F18] admin widzi program w widoku kalendarza", async ({
 	});
 	await signInAsAdmin(page, email, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Program");
 
 	// When they switch the agenda to the calendar
 	await page.getByRole("button", { name: "Kalendarz" }).click();

@@ -34,6 +34,7 @@ import {
 	UsersIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { AppearanceSettings } from "../appearance-settings";
 import { AdminLogo } from "../logo/admin-logo";
 
 const navItems = [
@@ -144,8 +145,9 @@ export function AdminLayout({ children, isAdmin }: AdminLayoutProps) {
 				</SidebarFooter>
 			</Sidebar>
 			<SidebarInset className="flex flex-col">
-				<header className="flex h-16 shrink-0 items-center gap-2 border-b border-navy bg-cream px-4">
+				<header className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-navy bg-cream px-4">
 					<SidebarTrigger className="-ml-1" />
+					<AppearanceSettings />
 				</header>
 				<div className="flex flex-1 flex-col gap-6 p-6">{children}</div>
 			</SidebarInset>

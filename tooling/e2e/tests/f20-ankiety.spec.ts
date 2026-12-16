@@ -15,7 +15,7 @@ import { expectAccessible } from "../fixtures/a11y";
 import { adminUrl, signInAsAdmin } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
 import { latestMessageTo, messageCountTo } from "../fixtures/mailpit";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 /** An event with a three-question survey that ended an hour ago. */
 async function endedEventWithSurvey(maxSeats = 10) {
@@ -165,6 +165,7 @@ test("[F20] organizator układa ankietę i widzi podsumowanie @organizator", asy
 	const event = await createTestEvent({ organizerId: organizer.id });
 	await signInAsAdmin(page, email, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Pytania przy zapisie");
 
 	const survey = page.getByRole("region", { name: "Ankieta po wydarzeniu" });
 	await addSurveyQuestion(page, {
@@ -222,6 +223,7 @@ test("[F20] organizator układa ankietę i widzi podsumowanie @organizator", asy
 	});
 
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Pytania przy zapisie");
 	const results = page.getByRole("region", { name: "Wyniki ankiety" });
 	await expect(results).toContainText("2 z 3 osób");
 	await expect(results).toContainText("Średnia 4,5");

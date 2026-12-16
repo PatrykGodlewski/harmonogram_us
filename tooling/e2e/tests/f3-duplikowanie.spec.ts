@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { adminUrl, signInAsAdmin } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 function warsawDate(days: number) {
 	return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Warsaw" }).format(
@@ -47,11 +47,13 @@ test("[F3] duplikat ma te same dane i nowy termin @organizator", async ({
 	}).format(new Date(Date.UTC(year ?? 0, (month ?? 1) - 1, day ?? 1, 12)));
 	await expect(page.getByText(expected).first()).toBeVisible();
 	await expect(page.getByText("12:00").first()).toBeVisible();
+	await openEventSection(page, "Program");
 	await expect(
 		page.getByRole("region", { name: "Program" }).getByText("Otwarcie"),
 	).toBeVisible();
 	await expect(
 		page.getByRole("region", { name: "Program" }).getByText("Dyskusja"),
 	).toBeVisible();
+	await openEventSection(page, "Zapisani");
 	await expect(page.getByText("Zapisani (0)")).toBeVisible();
 });

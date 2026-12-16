@@ -1,6 +1,6 @@
 /**
- * The brand palette (the theme's CSS variables in tailwind.css use the same values) and
- * the text/background pairs the theme uses, so a test can hold every pair to WCAG AA.
+ * Brand and alternative theme colors mirror tailwind.css; the listed text/background
+ * pairs are the combinations used by the UI and are checked against WCAG AA.
  */
 export const palette = {
 	manela: "#FFFCEE",
@@ -14,6 +14,28 @@ export const palette = {
 	slate: "#3F5560",
 	/** Errors and destructive actions. */
 	red: "#B3261E",
+} as const;
+
+export const universityPalette = {
+	manela: "#F7FAFC",
+	navy: "#18324B",
+	green: "#93C5FD",
+	lime: "#BFDBFE",
+	purple: "#DBEAFE",
+	cream: "#EFF6FF",
+	white: "#FFFFFF",
+	slate: "#45576A",
+	red: "#B3261E",
+} as const;
+
+export const darkPalette = {
+	background: "#0B1220",
+	card: "#111827",
+	sidebar: "#0F172A",
+	foreground: "#F8FAFC",
+	mutedForeground: "#CBD5E1",
+	accent: "#34D399",
+	destructive: "#FCA5A5",
 } as const;
 
 export type PaletteColor = keyof typeof palette;
@@ -44,6 +66,33 @@ export const LARGE_TEXT_PAIRS: [PaletteColor, PaletteColor][] = [
 	["navy", "green"],
 	["navy", "manela"],
 	["green", "navy"],
+];
+
+export const UNIVERSITY_TEXT_PAIRS: [PaletteColor, PaletteColor][] = [
+	["navy", "manela"],
+	["navy", "white"],
+	["navy", "cream"],
+	["navy", "purple"],
+	["navy", "green"],
+	["navy", "lime"],
+	["slate", "manela"],
+	["slate", "white"],
+	["slate", "cream"],
+	["manela", "navy"],
+	["green", "navy"],
+	["lime", "navy"],
+	["purple", "navy"],
+	["cream", "navy"],
+	["red", "manela"],
+	["white", "red"],
+];
+
+export const DARK_TEXT_PAIRS: [string, string][] = [
+	[darkPalette.foreground, darkPalette.background],
+	[darkPalette.mutedForeground, darkPalette.card],
+	[darkPalette.accent, darkPalette.sidebar],
+	[darkPalette.destructive, darkPalette.background],
+	[darkPalette.destructive, darkPalette.card],
 ];
 
 function luminance(hex: string): number {

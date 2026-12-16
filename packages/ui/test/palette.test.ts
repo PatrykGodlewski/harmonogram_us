@@ -2,10 +2,13 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
 	contrastRatio,
+	DARK_TEXT_PAIRS,
 	LARGE_TEXT_PAIRS,
 	type PaletteColor,
 	palette,
 	TEXT_PAIRS,
+	UNIVERSITY_TEXT_PAIRS,
+	universityPalette,
 } from "../src/palette";
 
 /** The theme's `:root` variables, each resolved to a palette colour name or its raw value. */
@@ -76,4 +79,17 @@ describe("brand palette", () => {
 			expect(TEXT_PAIRS).toContainEqual([text, background]);
 		},
 	);
+
+	it.each(UNIVERSITY_TEXT_PAIRS)(
+		"university-theme text %s on %s reaches 4.5:1",
+		(text, background) => {
+			expect(
+				contrastRatio(universityPalette[text], universityPalette[background]),
+			).toBeGreaterThanOrEqual(4.5);
+		},
+	);
+
+	it.each(DARK_TEXT_PAIRS)("dark-theme text %s on %s reaches 4.5:1", (text, background) => {
+		expect(contrastRatio(text, background)).toBeGreaterThanOrEqual(4.5);
+	});
 });

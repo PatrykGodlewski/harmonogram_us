@@ -10,7 +10,7 @@ import {
 import { adminUrl, signInAsAdmin, signInByEmail } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
 import { latestMessageTo } from "../fixtures/mailpit";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 /** Root titles: the home pages are the site itself. */
 const SITE = "Rejestracja na wydarzenia uczelniane | Studenci";
@@ -177,34 +177,50 @@ test("[F8] ekrany organizatora spełniają WCAG AA @organizator", async ({
 	await signInAsAdmin(page, email, password);
 	await audit(page, adminUrl("/pl"), "panel: start", PANEL);
 	await audit(page, adminUrl("/pl/events"), "panel: wydarzenia", "Wydarzenia");
-	await audit(
-		page,
-		adminUrl(`/pl/events/${event.id}`),
-		"panel: wydarzenie",
-		event.title,
-	);
-
-	for (const [button, screen] of [
-		["Edytuj wydarzenie", "formularz wydarzenia"],
-		["Dodaj pytanie", "nowe pytanie"],
-		["Wyślij wiadomość", "wiadomość do zapisanych"],
-		["Zaproś e-mailem", "zaproszenia"],
-		["Dodaj punkt", "punkt programu"],
-		["Edytuj odpowiedzi", "odpowiedzi uczestnika"],
-		["Duplikuj", "duplikowanie"],
-		["Odwołaj wydarzenie", "odwołanie wydarzenia"],
-		["Dodaj osobę", "dodawanie osoby"],
+	await open(page, adminUrl(`/pl/events/${event.id}`));
+	// Each section is a tab: audit every panel and the dialogs it opens.
+	for (const [section, dialogs] of [
+		[
+			"Przegląd",
+			[
+				["Edytuj wydarzenie", "formularz wydarzenia"],
+				["Wyślij wiadomość", "wiadomość do zapisanych"],
+				["Zaproś e-mailem", "zaproszenia"],
+				["Duplikuj", "duplikowanie"],
+				["Odwołaj wydarzenie", "odwołanie wydarzenia"],
+			],
+		],
+		["Statystyki", []],
+		[
+			"Zapisani",
+			[
+				["Edytuj odpowiedzi", "odpowiedzi uczestnika"],
+				["Dodaj osobę", "dodawanie osoby"],
+			],
+		],
+		["Program", [["Dodaj punkt", "punkt programu"]]],
+		["Materiały", []],
+		["Pytania przy zapisie", [["Dodaj pytanie", "nowe pytanie"]]],
+		["Organizatorzy", []],
 	] as const) {
-		const trigger = page.getByRole("button", { name: button, exact: true });
-		const overlay = page.locator('[role="dialog"], [role="alertdialog"]');
-		await trigger.click();
-		await overlay.waitFor();
-		await expectAccessibleOverlay(page, `panel: ${screen}`);
-		await page.keyboard.press("Escape");
-		await expect(overlay).toBeHidden();
-		// WCAG 2.4.3: closing returns focus to what opened it.
-		await expect(trigger, `${screen}: focus back on the button`).toBeFocused();
+		await openEventSection(page, section);
+		await expectAccessible(page, `panel: wydarzenie, ${section}`, event.title);
+		for (const [button, screen] of dialogs) {
+			const trigger = page.getByRole("button", { name: button, exact: true });
+			const overlay = page.locator('[role="dialog"], [role="alertdialog"]');
+			await trigger.click();
+			await overlay.waitFor();
+			await expectAccessibleOverlay(page, `panel: ${screen}`);
+			await page.keyboard.press("Escape");
+			await expect(overlay).toBeHidden();
+			// WCAG 2.4.3: closing returns focus to what opened it.
+			await expect(
+				trigger,
+				`${screen}: focus back on the button`,
+			).toBeFocused();
+		}
 	}
+	await openEventSection(page, "Zapisani");
 	await page.getByRole("checkbox", { name: `Zaznacz ${participant}` }).check();
 	await page.getByRole("toolbar", { name: "Zaznaczeni" }).waitFor();
 	await expectAccessibleOverlay(page, "panel: akcje na zaznaczonych");
@@ -273,6 +289,21 @@ test("[F8] panel organizatora obsługiwany klawiaturą @organizator", async ({
 
 	await signInAsAdmin(page, email, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	// The section tabs are one Tab stop; arrow keys move between them.
+	await tabTo(page, "Przegląd");
+	for (const section of [
+		"Statystyki",
+		"Zapisani",
+		"Program",
+		"Materiały",
+		"Pytania przy zapisie",
+	]) {
+		await page.keyboard.press("ArrowRight");
+		await expect(page.getByRole("tab", { name: section })).toBeFocused();
+	}
+	await expect(
+		page.getByRole("tab", { name: "Pytania przy zapisie" }),
+	).toHaveAttribute("aria-selected", "true");
 	await tabTo(page, "Dodaj pytanie");
 	await page.keyboard.press("Enter");
 	const dialog = page.getByRole("dialog");
