@@ -5,6 +5,7 @@ import { createAgendaItem } from "@repo/db/queries/agenda-items";
 import { createAgendaSession } from "@repo/db/queries/agenda-sessions";
 import { events } from "@repo/db/schema/events";
 import { eq } from "drizzle-orm";
+import { expectAccessible } from "../fixtures/a11y";
 import { adminUrl, signInAsAdmin, signInByEmail } from "../fixtures/auth";
 import {
 	createTestEvent,
@@ -308,6 +309,24 @@ test("[F8] nowy wygląd: karta przechodzi płynnie w stronę wydarzenia @uczestn
 		}
 		await context.close();
 	}
+});
+
+test("[F8] nowy wygląd: działania wydarzenia w jednym pasku karty @uczestnik", async ({
+	page,
+}) => {
+	const event = await createTestEvent({});
+	await open(page, `/pl/events/${event.id}`);
+
+	// Under the facts, inside the event card: registration first, then the event's other actions.
+	const actions = page
+		.locator("header")
+		.getByRole("group", { name: "Działania" });
+	const names = await actions.getByRole("link").allTextContents();
+	expect(names.map((name) => name.trim())).toEqual([
+		"Zarejestruj się",
+		"Dodaj do kalendarza",
+	]);
+	await expectAccessible(page, "strona wydarzenia", event.title);
 });
 
 test("[F8] nowy wygląd: fakty wydarzenia w trzech komórkach @uczestnik", async ({

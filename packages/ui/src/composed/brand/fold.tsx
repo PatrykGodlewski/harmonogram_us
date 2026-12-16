@@ -30,7 +30,11 @@ export function Fold({ id, open, children, className }: FoldProps) {
 				className,
 			)}
 		>
-			<div className="min-h-0 overflow-hidden">{children}</div>
+			{/* Clips while the height animates; 4 px of room around the content keeps focus
+			    outlines on its edges visible (sideways by padding, everywhere by clip margin). */}
+			<div className="-mx-1 min-h-0 overflow-clip px-1 [overflow-clip-margin:4px]">
+				{children}
+			</div>
 		</div>
 	);
 }

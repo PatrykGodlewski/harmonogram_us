@@ -4,6 +4,7 @@ import {
 	attendance_mode_online,
 	calendar_add,
 	event_cancelled_banner,
+	event_details_actions,
 	event_details_closed,
 	event_details_ended,
 	event_details_places_left,
@@ -70,7 +71,6 @@ export function EventSummary({
 		strict: false,
 		select: (search) => search.invite,
 	});
-	const isRegistered = user !== null && registrations.isEventRegistered;
 
 	return (
 		<section className="flex flex-col gap-4">
@@ -125,88 +125,20 @@ export function EventSummary({
 						)}
 					</Fact>
 				</dl>
+				<EventActions
+					event={event}
+					user={user}
+					interactive={interactive}
+					isClosed={isClosed}
+					isCancelled={isCancelled}
+					isFull={seatCount.seatsRemaining <= 0}
+					invite={invite}
+					registrations={registrations}
+				/>
 			</header>
 
 			{event.description ? (
 				<p className="max-w-prose whitespace-pre-line">{event.description}</p>
-			) : null}
-
-			<div className="flex flex-wrap gap-2">
-				<Button asChild variant="outline" size="sm">
-					<a
-						href={`/api/calendar/event/${event.id}?${new URLSearchParams({
-							lang: locale,
-							...(invite ? { invite } : {}),
-						})}`}
-						download
-					>
-						{calendar_add()}
-					</a>
-				</Button>
-			</div>
-
-			{event.onlineUrl ? (
-				<div>
-					<Button asChild variant="outline">
-						<a href={event.onlineUrl} target="_blank" rel="noopener noreferrer">
-							{event_join_online()}
-						</a>
-					</Button>
-				</div>
-			) : null}
-
-			{isClosed && !isRegistered ? null : (
-				<div className="flex flex-col gap-3 border border-navy bg-cream p-4 shadow-[6px_6px_0_0_var(--navy)] sm:flex-row sm:items-center">
-					<EventRegistrationAction
-						eventId={event.id}
-						user={user}
-						interactive={interactive}
-						isClosed={isClosed}
-						isFull={seatCount.seatsRemaining <= 0}
-						requiresApproval={event.requiresApproval}
-						questions={event.questions}
-						registrations={registrations}
-					/>
-				</div>
-			)}
-			{user &&
-			!isClosed &&
-			event.questions.length > 0 &&
-			(registrations.isEventRegistered ||
-				registrations.waitlistPosition !== null ||
-				registrations.approval === "pending") ? (
-				<EditAnswersButton
-					eventId={event.id}
-					questions={event.questions}
-					interactive={interactive}
-				/>
-			) : null}
-			{event.requiresApproval && !isClosed ? (
-				<p className="text-sm text-muted-foreground">
-					{event_details_requires_approval()}
-				</p>
-			) : null}
-			{isClosed ? null : (
-				<p className="text-xs text-muted-foreground">
-					{privacy_notice_short()}{" "}
-					<Link to="/privacy" className="underline underline-offset-2">
-						{privacy_link()}
-					</Link>
-				</p>
-			)}
-			{user &&
-			!isCancelled &&
-			!event.requiresApproval &&
-			isBeforeGroupDeadline(event) ? (
-				<Button variant="outline" size="sm" className="self-start" asChild>
-					<Link
-						to="/events/$eventId/groups/new"
-						params={{ eventId: event.id }}
-						search={{ invite }}
-					>
-						{groups_register_group()}
-					</Link>
-				</Button>
 			) : null}
 		</section>
 	);
@@ -249,11 +181,129 @@ function Fact({ term, live, children }: FactProps) {
 	);
 }
 
+type EventActionsProps = {
+	event: EventDetailsData;
+	user: { id: string; email: string } | null;
+	interactive: boolean;
+	isClosed: boolean;
+	isCancelled: boolean;
+	isFull: boolean;
+	invite: string | undefined;
+	registrations: EventDetailsRegistrations;
+};
+
+/**
+ * The event card's action bar, under the facts: the registration action for the visitor's
+ * state first, then the event's other actions as outline buttons, and the notes that go with
+ * registering underneath.
+ */
+function EventActions({
+	event,
+	user,
+	interactive,
+	isClosed,
+	isCancelled,
+	isFull,
+	invite,
+	registrations,
+}: EventActionsProps) {
+	const locale = getLocale();
+	const isRegistered = user !== null && registrations.isEventRegistered;
+	const canEditAnswers =
+		user !== null &&
+		!isClosed &&
+		event.questions.length > 0 &&
+		(registrations.isEventRegistered ||
+			registrations.waitlistPosition !== null ||
+			registrations.approval === "pending");
+	const canRegisterGroup =
+		user !== null &&
+		!isCancelled &&
+		!event.requiresApproval &&
+		isBeforeGroupDeadline(event);
+
+	return (
+		<div className="border-t border-navy bg-cream">
+			<fieldset
+				aria-label={event_details_actions()}
+				className="flex min-w-0 flex-col gap-2 p-4 sm:flex-row sm:flex-wrap sm:items-center"
+			>
+				{isClosed ? (
+					// Ended or cancelled: the seats cell words the state; only the record of a registration is left.
+					isRegistered ? (
+						<Badge className="self-start sm:self-auto">
+							{events_registered()} ✓
+						</Badge>
+					) : null
+				) : (
+					<EventRegistrationAction
+						eventId={event.id}
+						user={user}
+						interactive={interactive}
+						isFull={isFull}
+						requiresApproval={event.requiresApproval}
+						questions={event.questions}
+						registrations={registrations}
+					/>
+				)}
+				{canEditAnswers ? (
+					<EditAnswersButton
+						eventId={event.id}
+						questions={event.questions}
+						interactive={interactive}
+					/>
+				) : null}
+				<Button asChild variant="outline" size="sm">
+					<a
+						href={`/api/calendar/event/${event.id}?${new URLSearchParams({
+							lang: locale,
+							...(invite ? { invite } : {}),
+						})}`}
+						download
+					>
+						{calendar_add()}
+					</a>
+				</Button>
+				{event.onlineUrl ? (
+					<Button asChild variant="outline" size="sm">
+						<a href={event.onlineUrl} target="_blank" rel="noopener noreferrer">
+							{event_join_online()}
+						</a>
+					</Button>
+				) : null}
+				{canRegisterGroup ? (
+					<Button variant="outline" size="sm" asChild>
+						<Link
+							to="/events/$eventId/groups/new"
+							params={{ eventId: event.id }}
+							search={{ invite }}
+						>
+							{groups_register_group()}
+						</Link>
+					</Button>
+				) : null}
+			</fieldset>
+			{isClosed ? null : (
+				<div className="flex flex-col gap-1 border-t border-navy bg-white px-4 py-2 text-xs text-muted-foreground">
+					{event.requiresApproval ? (
+						<p>{event_details_requires_approval()}</p>
+					) : null}
+					<p>
+						{privacy_notice_short()}{" "}
+						<Link to="/privacy" className="underline underline-offset-2">
+							{privacy_link()}
+						</Link>
+					</p>
+				</div>
+			)}
+		</div>
+	);
+}
+
 type EventRegistrationActionProps = {
 	eventId: string;
 	user: { id: string; email: string } | null;
 	interactive: boolean;
-	isClosed: boolean;
 	isFull: boolean;
 	requiresApproval: boolean;
 	questions: EventDetailsData["questions"];
@@ -264,7 +314,6 @@ function EventRegistrationAction({
 	eventId,
 	user,
 	interactive,
-	isClosed,
 	isFull,
 	requiresApproval,
 	questions,
@@ -272,12 +321,6 @@ function EventRegistrationAction({
 }: EventRegistrationActionProps) {
 	const busy = !interactive || registrations.isBusy;
 	const [answering, setAnswering] = useState(false);
-
-	// Ended or cancelled: the seats cell words the state; only the record of a registration is
-	// left here (the caller shows this box for a registered user only).
-	if (isClosed) {
-		return <Badge>{events_registered()} ✓</Badge>;
-	}
 
 	if (!user) {
 		// One button: the sign-in page offers an account or an e-mail link (F17).
