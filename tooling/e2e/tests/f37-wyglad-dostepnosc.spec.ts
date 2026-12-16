@@ -3,7 +3,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { expectAccessibleOverlay, tabTo } from "../fixtures/a11y";
 import { adminUrl, signInAsAdmin } from "../fixtures/auth";
 import { createTestUser, uniqueEmail } from "../fixtures/data";
-import { open } from "../fixtures/navigation";
+import { open, waitForHydration } from "../fixtures/navigation";
 
 async function selectOption(page: Page, label: string, option: string) {
 	await page.getByRole("combobox", { name: label }).click();
@@ -128,6 +128,7 @@ test("[F37] uczestnik zmienia motyw i ustawienia dostępności @uczestnik", asyn
 	await page.reload();
 	await expect(root).toHaveAttribute("data-appearance", "university");
 	await expect(root).toHaveAttribute("data-color-mode", "dark");
+	await waitForHydration(page);
 	await page.getByRole("button", { name: "Ustawienia wyglądu" }).click();
 	const restoredSettings = page.getByRole("dialog", {
 		name: "Wygląd i dostępność",

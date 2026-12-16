@@ -369,9 +369,14 @@
 	border-color: currentColor;
 }
 
+/* The outline sits on the surface around the element, so it takes the surface's contrast colour. */
 :root[data-contrast="high"] :focus-visible {
-	outline: 3px solid currentColor !important;
+	outline: 3px solid var(--ring) !important;
 	outline-offset: 3px;
+}
+
+:root[data-contrast="high"]:not(.dark) .bg-navy :focus-visible {
+	outline-color: #ffffff !important;
 }
 
 html[data-text-size="large"] {
