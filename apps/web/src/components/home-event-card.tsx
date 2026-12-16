@@ -5,6 +5,7 @@ import {
 	event_room,
 	event_status_cancelled,
 	events_registered,
+	events_rejected,
 	events_seats_remaining,
 } from "@repo/i18n/paraglide/messages";
 import { getLocale } from "@repo/i18n/paraglide/runtime";
@@ -111,6 +112,8 @@ function RegistrationBadge({
 			);
 		case "pending":
 			return <Badge variant="secondary">{account_pending()}</Badge>;
+		case "rejected":
+			return <Badge variant="outline">{events_rejected()}</Badge>;
 		default:
 			return null;
 	}

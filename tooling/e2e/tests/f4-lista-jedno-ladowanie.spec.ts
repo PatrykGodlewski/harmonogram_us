@@ -1,4 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { db } from "@repo/db/client";
+import { registerForEvent } from "@repo/db/queries/event-registrations";
+import { eventRegistrations } from "@repo/db/schema/event-registrations";
+import { and, eq } from "drizzle-orm";
 import { signInByEmail } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
 import { open } from "../fixtures/navigation";
@@ -165,4 +169,34 @@ test("[F4] karta wydarzenia prowadzi do szczegółów i nie ma na niej zapisu @u
 	// And so does the server-rendered page
 	await open(page, listUrl);
 	await expect(card.getByText("Zarejestrowano")).toBeVisible();
+});
+
+test("[F4] karta pokazuje odrzucone zgłoszenie @uczestnik", async ({
+	page,
+}, testInfo) => {
+	// Given a visitor whose application the organiser rejected
+	const email = uniqueEmail(testInfo);
+	const user = await createTestUser(email);
+	const event = await createTestEvent({
+		title: `Odrzucone ${crypto.randomUUID().slice(0, 6)}`,
+		requiresApproval: true,
+	});
+	await registerForEvent(event.id, user.id, "pl");
+	await db
+		.update(eventRegistrations)
+		.set({ state: "rejected" })
+		.where(
+			and(
+				eq(eventRegistrations.eventId, event.id),
+				eq(eventRegistrations.userId, user.id),
+			),
+		);
+
+	// When they open the list, then the card says so
+	await signInByEmail(page, email);
+	await open(page, `/pl?search=${encodeURIComponent(event.title)}`);
+	const card = page
+		.locator('article[data-slot="card"]')
+		.filter({ hasText: event.title });
+	await expect(card.getByText("Zgłoszenie odrzucone")).toBeVisible();
 });

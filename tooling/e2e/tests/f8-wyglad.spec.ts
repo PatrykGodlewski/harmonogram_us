@@ -341,6 +341,7 @@ test("[F8] nowy wygląd: fakty wydarzenia w trzech komórkach @uczestnik", async
 	});
 	const hybrid = await createTestEvent({ attendanceMode: "hybrid" });
 	await db.update(events).set({ room: "C-1" }).where(eq(events.id, hybrid.id));
+	const noPlace = await createTestEvent({ attendanceMode: "onsite" });
 
 	// A description list under the cover: date, place, seats, one cell each.
 	const fact = (term: string) =>
@@ -378,6 +379,10 @@ test("[F8] nowy wygląd: fakty wydarzenia w trzech komórkach @uczestnik", async
 
 	await open(page, `/pl/events/${hybrid.id}`);
 	await expect(fact("Miejsce")).toHaveText("sala C-1, Online");
+
+	// An on-site event whose place was cleared is not called online.
+	await open(page, `/pl/events/${noPlace.id}`);
+	await expect(fact("Miejsce")).toHaveText("Do ustalenia");
 });
 
 test("[F8] nowy wygląd: sesja rozwija się z animacją, a przy ograniczonym ruchu od razu @uczestnik", async ({

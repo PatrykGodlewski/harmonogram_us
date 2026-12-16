@@ -34,7 +34,7 @@
         "tooling/e2e/tests/f3-strona-wydarzenia-panel.spec.ts",
         "tooling/e2e/tests/f3-szkic-i-publikacja.spec.ts"
       ],
-      "lastTouched": "bf170ff",
+      "lastTouched": "a82d798",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -98,7 +98,7 @@
         "tooling/e2e/tests/f8-ruch.spec.ts",
         "tooling/e2e/tests/f8-wyglad.spec.ts"
       ],
-      "lastTouched": "67a11ba",
+      "lastTouched": "4217c1f",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -165,7 +165,7 @@
       "e2e": [
         "tooling/e2e/tests/f14-materialy.spec.ts"
       ],
-      "lastTouched": "be82360",
+      "lastTouched": "a82d798",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -234,7 +234,7 @@
       "e2e": [
         "tooling/e2e/tests/f20-ankiety.spec.ts"
       ],
-      "lastTouched": "be82360",
+      "lastTouched": "a82d798",
       "openTasks": 0,
       "plans": [
         "docs/superpowers/plans/2026-11-22-ankiety.md"
@@ -265,7 +265,7 @@
       "e2e": [
         "tooling/e2e/tests/f23-teams.spec.ts"
       ],
-      "lastTouched": "da2dfe4",
+      "lastTouched": "a82d798",
       "openTasks": 0,
       "plans": [
         "docs/superpowers/plans/2026-11-22-teams.md"
@@ -278,7 +278,7 @@
       "e2e": [
         "tooling/e2e/tests/f24-api-widzet.spec.ts"
       ],
-      "lastTouched": "da2dfe4",
+      "lastTouched": "a82d798",
       "openTasks": 0,
       "plans": [
         "docs/superpowers/plans/2026-11-22-api-widzet.md"
@@ -433,5 +433,5 @@
       "totalTasks": 5
     }
   },
-  "revision": "67a11ba"
+  "revision": "daa2440"
 }

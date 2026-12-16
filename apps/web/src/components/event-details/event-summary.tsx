@@ -7,6 +7,7 @@ import {
 	event_details_actions,
 	event_details_closed,
 	event_details_ended,
+	event_details_place_tba,
 	event_details_places_left,
 	event_details_requires_approval,
 	event_details_seats,
@@ -144,16 +145,16 @@ export function EventSummary({
 	);
 }
 
-/** Location and room; "Online" for an event with no place and next to the place of a hybrid one. */
+/** Location and room, with "Online" for an online or hybrid event; an on-site event without a place says so. */
 function placeText(event: EventDetailsData): string {
 	const parts = [
 		event.locationLabel,
 		event.room ? event_room({ room: event.room }) : null,
 	].filter((part): part is string => Boolean(part));
-	if (event.attendanceMode === "hybrid" || parts.length === 0) {
+	if (event.attendanceMode !== "onsite") {
 		parts.push(attendance_mode_online());
 	}
-	return parts.join(", ");
+	return parts.length > 0 ? parts.join(", ") : event_details_place_tba();
 }
 
 type FactProps = {
