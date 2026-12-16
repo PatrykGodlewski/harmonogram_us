@@ -375,6 +375,10 @@
 	outline-offset: 3px;
 }
 
+:root[data-contrast="high"] .inset-focus:focus-visible {
+	outline-offset: -3px;
+}
+
 :root[data-contrast="high"]:not(.dark) .bg-navy :focus-visible {
 	outline-color: #ffffff !important;
 }

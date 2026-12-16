@@ -27,8 +27,9 @@ import { FILTER_SELECTS, filterValue } from "./filter-selects";
 
 /** A filter cell draws its right and bottom grid lines. */
 const CELL = "border-r border-b border-navy";
-/** Controls fill their cell, so their focus outline is drawn inside it. */
-const CELL_FOCUS = "focus-visible:-outline-offset-2 focus-visible:shadow-none";
+/** Controls fill their cell, so their focus outline is drawn inside it (`inset-focus` keeps it there in high contrast). */
+const CELL_FOCUS =
+	"inset-focus focus-visible:-outline-offset-2 focus-visible:shadow-none";
 
 /** Typing pauses this long before the list reloads. */
 const SEARCH_DEBOUNCE_MS = 300;
