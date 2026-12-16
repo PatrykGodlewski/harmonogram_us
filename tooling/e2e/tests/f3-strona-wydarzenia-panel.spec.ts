@@ -4,7 +4,7 @@ import { adminUrl, signInAsAdmin } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
 import { open } from "../fixtures/navigation";
 
-test("[F3] strona wydarzenia w panelu ma pasek sekcji i liczby na górze @organizator", async ({
+test("[F3] zakładki szczegółów wydarzenia przełączają widoczną sekcję @organizator", async ({
 	page,
 }, testInfo) => {
 	const email = uniqueEmail(testInfo);
@@ -21,16 +21,22 @@ test("[F3] strona wydarzenia w panelu ma pasek sekcji i liczby na górze @organi
 	await signInAsAdmin(page, email, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
 
-	// The key number sits in the header
+	const tabs = page.getByRole("tablist", { name: "Sekcje wydarzenia" });
+	const overviewPanel = page.getByRole("tabpanel", { name: "Przegląd" });
+	// Overview is open initially; selecting another tab shows only that section
+	await expect(overviewPanel).toBeVisible();
+	await expect(page.getByRole("tabpanel")).toHaveCount(1);
 	await expect(page.getByText("Wolne miejsca", { exact: true })).toBeVisible();
-	// A section bar jumps to the registrants and marks where you are
-	const sections = page.getByRole("navigation", { name: "Sekcje wydarzenia" });
-	await sections.getByRole("link", { name: "Zapisani" }).click();
-	await expect(page).toHaveURL(/#zapisani$/);
-	await expect(
-		page.getByRole("heading", { name: /^Zapisani/, level: 2 }),
-	).toBeInViewport();
-	await expect(
-		sections.getByRole("link", { name: "Zapisani" }),
-	).toHaveAttribute("aria-current", "true");
+
+	await tabs.getByRole("tab", { name: "Zapisani" }).click();
+	const registrantsPanel = page.getByRole("tabpanel", { name: "Zapisani" });
+	await expect(overviewPanel).toBeHidden();
+	await expect(registrantsPanel).toBeVisible();
+	await expect(registrantsPanel).toBeInViewport();
+	await expect(page.getByRole("tabpanel")).toHaveCount(1);
+	await expect(page).not.toHaveURL(/#zapisani$/);
+	await expect(tabs.getByRole("tab", { name: "Zapisani" })).toHaveAttribute(
+		"aria-selected",
+		"true",
+	);
 });

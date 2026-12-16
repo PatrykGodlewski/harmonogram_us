@@ -5,7 +5,7 @@ import readXlsxFile from "read-excel-file/node";
 import { adminUrl, signInAsAdmin } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
 import { latestMessageTo, messageCountTo } from "../fixtures/mailpit";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 test("[F28] akcje grupowe na zaznaczonych i eksport XLSX @organizator", async ({
 	page,
@@ -28,6 +28,7 @@ test("[F28] akcje grupowe na zaznaczonych i eksport XLSX @organizator", async ({
 
 	await signInAsAdmin(page, `org-${base}`, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Zapisani");
 	const list = page.getByRole("region", { name: /Zapisani/ });
 	const bar = page.getByRole("toolbar", { name: "Zaznaczeni" });
 
