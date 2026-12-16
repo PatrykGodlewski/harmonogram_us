@@ -121,6 +121,7 @@ test("[F3] pełny cykl: admin tworzy, uczestnik się zapisuje, wydarzenie się k
 		.filter({ hasText: toDelete.title })
 		.getByRole("button", { name: "Usuń" })
 		.click();
+	await expect(page.getByText("Usunięto pomyślnie")).toBeVisible();
 	await expect(
 		page.getByRole("listitem").filter({ hasText: toDelete.title }),
 	).toHaveCount(0);
