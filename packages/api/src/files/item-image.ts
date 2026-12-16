@@ -15,6 +15,7 @@ import {
 } from "../storage/s3";
 import { fileDownloadResponse, managerCanSee, visitorCanSee } from "./download";
 import { imageTypeFor, MAX_IMAGE_BYTES } from "./image-rules";
+import { removeUnsaved } from "./store";
 
 export type ItemImageDeps = {
 	config: StorageConfig | null;
@@ -32,7 +33,8 @@ const defaultDeps = (): ItemImageDeps => ({
 
 /**
  * Stores the image and sets it on the item; the previous one is queued for deletion
- * (trigger). Refuses other types and images over 5 MB before storing anything.
+ * (trigger). Refuses other types and images over 5 MB before storing anything. The
+ * key is recorded for deletion before the upload and forgotten when the image is set.
  */
 export async function storeAgendaItemImage(
 	input: { itemId: string; file: File; alt: string },
@@ -53,10 +55,11 @@ export async function storeAgendaItemImage(
 		throw new DomainError("ITEM_NOT_FOUND");
 	}
 	const key = `events/${item.eventId}/items/${input.itemId}-${randomUUID()}`;
-	await deps.put(deps.config, key, await input.file.arrayBuffer(), contentType);
+	const bytes = await input.file.arrayBuffer();
+	await recordStoredFileDeletion(key);
+	await deps.put(deps.config, key, bytes, contentType);
 	const config = deps.config;
-	const removeStored = () =>
-		deps.remove(config, key).catch(() => recordStoredFileDeletion(key));
+	const removeStored = () => removeUnsaved(deps.remove, config, key);
 	let set: boolean;
 	try {
 		set = await setAgendaItemImage(input.itemId, { key, alt: input.alt });

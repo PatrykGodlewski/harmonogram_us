@@ -35,6 +35,14 @@ University sign-in is OpenID Connect, configured only through `UNIVERSITY_SSO_*`
 
 File storage (F14, F19) is an S3-compatible bucket set by `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` (`S3_REGION`, default `auto`); with any of the four unset, uploads are hidden and file links answer 404. `docker compose up -d` starts `storage` (SeaweedFS `weed mini`, pinned by digest) on port 8333 with the bucket and keys from `.env.example`, data in the `storage_data` volume. App containers and the browser both reach it as `storage.localhost:{STORAGE_PORT}` (e2e: 18083), so presigned links work from both. Production: Cloudflare R2 — create a bucket with EU jurisdiction, an R2 API token with Object Read & Write on that bucket only, and set `S3_ENDPOINT=https://<account-id>.eu.r2.cloudflarestorage.com` plus the token's keys on web, admin and worker. The bucket stays private (no public access, no CORS).
 
+Request size: each app refuses a server-function request (`/_serverFn/…`) before reading it when its `Content-Length` is over 26 MB (413) or missing (411); the limit is `MAX_REQUEST_BYTES` in `packages/api/src/request-size-middleware.ts`, a 25 MB file (F14) plus its form fields. Other routes have no limit in the app, so the proxy in front of the apps must cap request bodies as well. Set the proxy's limit a little above 26 MB: with a lower one, an upload the app would accept fails at the proxy with the proxy's own error instead of the app's message. `deploy/Caddyfile` sets no limit and Caddy has none by default; when deploying with it, add to both site blocks:
+
+```caddyfile
+request_body {
+	max_size 27MB
+}
+```
+
 Teams meetings (F23) are configured only through `TEAMS_*` (see `.env.example`). University IT creates an app registration with the Microsoft Graph application permission `OnlineMeetings.ReadWrite.All` and grants an application access policy to the account in `TEAMS_ORGANIZER_ID`; the meetings belong to that account. The panel then offers "Utwórz spotkanie w Teams" where an online or hybrid event's link is entered (publish checklist, edit form). The e2e stack runs a stand-in Graph (`tooling/e2e/teams-mock`, compose profile `e2e`, `teams.localhost:18082`; `TEAMS_LOGIN_URL`/`TEAMS_GRAPH_URL` point at it) that lists created meetings at `/__meetings`.
 
 ### Rust documents service
