@@ -4,12 +4,15 @@ import {
 	admin_registrant_waitlisted,
 	event_room,
 	event_status_cancelled,
+	event_status_ended,
+	events_card_details,
 	events_registered,
 	events_rejected,
 	events_seats_remaining,
 } from "@repo/i18n/paraglide/messages";
 import { getLocale } from "@repo/i18n/paraglide/runtime";
 import { Badge } from "@repo/ui/components/badge";
+import { buttonVariants } from "@repo/ui/components/button";
 import { AttendanceModeBadge } from "@repo/ui/composed/events/attendance-mode-badge";
 import { eventDateStamp } from "@repo/ui/time";
 import { cn } from "@repo/ui/utils";
@@ -126,6 +129,8 @@ export function HomeEventCard({
 }: HomeEventCardProps) {
 	const { seatsRemaining, maxSeats } = event;
 	const isCancelled = event.status === "cancelled";
+	const isEnded =
+		!isCancelled && new Date(event.effectiveEndsAt).getTime() <= Date.now();
 	const stamp = eventDateStamp(event.date, getLocale());
 	const stagger = useStagger(index);
 
@@ -185,6 +190,9 @@ export function HomeEventCard({
 							{isCancelled ? (
 								<Badge variant="destructive">{event_status_cancelled()}</Badge>
 							) : null}
+							{isEnded ? (
+								<Badge variant="secondary">{event_status_ended()}</Badge>
+							) : null}
 							{event.locationLabel ? (
 								<Badge variant="outline">{event.locationLabel}</Badge>
 							) : null}
@@ -207,9 +215,15 @@ export function HomeEventCard({
 							max={maxSeats}
 						/>
 					</p>
-					{isCancelled ? null : (
-						<RegistrationBadge registration={registration} />
-					)}
+					<div className="flex flex-wrap items-center gap-2">
+						{isCancelled ? null : (
+							<RegistrationBadge registration={registration} />
+						)}
+						{/* Looks like a button; the card's one link (the title) takes the click. */}
+						<span aria-hidden className={buttonVariants({ size: "sm" })}>
+							{events_card_details()} →
+						</span>
+					</div>
 				</div>
 			</div>
 		</article>

@@ -62,6 +62,34 @@ test("[F4] lista pokazuje 20 wydarzeń, a „Pokaż więcej” dociąga kolejne 
 	await expect(page.getByRole("link", { name: "Pokaż więcej" })).toHaveCount(0);
 });
 
+test("[F4] zakończone wydarzenie na liście prowadzi do szczegółów, bez zapisu @uczestnik", async ({
+	page,
+}) => {
+	// Given an event that has ended
+	const ended = await createTestEvent({
+		title: `Minione ${crypto.randomUUID().slice(0, 6)}`,
+		startsInDays: -3,
+	});
+	await open(page, `/pl?search=${encodeURIComponent(ended.title)}`);
+	const card = page
+		.locator('[data-slot="card"]')
+		.filter({ hasText: ended.title });
+	// Then its card says it is over and offers only the way to its details
+	await expect(card.getByText("Zakończone")).toBeVisible();
+	await expect(card.getByText("Zarejestruj się")).toHaveCount(0);
+	// When the visitor taps "Zobacz więcej" (forced: the card's link lies over it)
+	await card.getByText("Zobacz więcej").click({ force: true });
+	// Then the details say it is over, with nothing to register for
+	await expect(page).toHaveURL(new RegExp(`/pl/events/${ended.id}$`));
+	const summary = page.locator("section").first();
+	await expect(
+		summary.getByText("To wydarzenie już się odbyło."),
+	).toBeVisible();
+	await expect(
+		summary.getByRole("link", { name: "Zarejestruj się" }),
+	).toHaveCount(0);
+});
+
 test("[F4] HTML strony wydarzenia ma og:title i og:description", async ({
 	request,
 }) => {
