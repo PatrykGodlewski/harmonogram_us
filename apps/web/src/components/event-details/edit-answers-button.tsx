@@ -50,7 +50,6 @@ export function EditAnswersButton({
 			<Button
 				size="sm"
 				variant="outline"
-				className="self-start"
 				disabled={!interactive || saveMutation.isPending}
 				onClick={() => setOpen(true)}
 			>
