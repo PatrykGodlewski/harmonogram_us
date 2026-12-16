@@ -1,6 +1,7 @@
 import {
 	account_pending,
 	account_waitlisted,
+	admin_registrant_waitlisted,
 	event_room,
 	event_status_cancelled,
 	events_registered,
@@ -43,8 +44,8 @@ const STAGGERED = 6;
 let staggerStartedAt: number | undefined;
 
 /**
- * How long ago the page's stagger started, so a list mounted later (the live list replacing the
- * server-rendered one, a filter change) joins it instead of replaying it. The server-rendered
+ * How long ago the page's stagger started, so cards mounted later (a filter change, a refetch
+ * that adds one) join it instead of replaying it. The server-rendered
  * cards start it on first paint; with none on the page it starts now.
  */
 function staggerElapsedMs(): number {
@@ -101,9 +102,11 @@ function RegistrationBadge({
 		case "waitlisted":
 			return (
 				<Badge variant="secondary">
-					{account_waitlisted({
-						position: registration.waitlistPosition ?? 0,
-					})}
+					{registration.waitlistPosition === null
+						? admin_registrant_waitlisted()
+						: account_waitlisted({
+								position: registration.waitlistPosition,
+							})}
 				</Badge>
 			);
 		case "pending":

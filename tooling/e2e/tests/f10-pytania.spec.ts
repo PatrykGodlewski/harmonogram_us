@@ -103,11 +103,11 @@ test("[F10] wymagane pytanie blokuje zapis; odpowiedzi są na liście i w CSV @u
 	const participant = `p-${base}`;
 	await createTestUser(participant);
 
-	// From the list, registering leads to the event page (answers come first)
+	// From the list, the card leads to the event page, where registering asks the questions
 	const visitor = await (await browser.newContext()).newPage();
 	await signInByEmail(visitor, participant);
 	await open(visitor, `/pl?search=${encodeURIComponent(event.title)}`);
-	await visitor.getByRole("link", { name: "Zarejestruj się" }).first().click();
+	await visitor.getByRole("link", { name: event.title }).first().click();
 	await expect(visitor).toHaveURL(new RegExp(`/pl/events/${event.id}`));
 
 	// The required answer is asked for before anything is saved

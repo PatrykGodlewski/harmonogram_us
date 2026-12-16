@@ -18,7 +18,7 @@
         "tooling/e2e/tests/f2-organizatorzy.spec.ts",
         "tooling/e2e/tests/f2-widocznosc.spec.ts"
       ],
-      "lastTouched": "ce67ff0",
+      "lastTouched": "be82360",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -34,7 +34,7 @@
         "tooling/e2e/tests/f3-strona-wydarzenia-panel.spec.ts",
         "tooling/e2e/tests/f3-szkic-i-publikacja.spec.ts"
       ],
-      "lastTouched": "ce67ff0",
+      "lastTouched": "bf170ff",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -44,9 +44,10 @@
     "F4": {
       "e2e": [
         "tooling/e2e/tests/f4-kalendarz.spec.ts",
+        "tooling/e2e/tests/f4-lista-jedno-ladowanie.spec.ts",
         "tooling/e2e/tests/f4-lista-wydarzen.spec.ts"
       ],
-      "lastTouched": "da2dfe4",
+      "lastTouched": "8bbe8d6",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -83,7 +84,7 @@
         "tooling/e2e/tests/f7-wiadomosc.spec.ts",
         "tooling/e2e/tests/f7-zapisani.spec.ts"
       ],
-      "lastTouched": "da2dfe4",
+      "lastTouched": "be82360",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -96,7 +97,7 @@
         "tooling/e2e/tests/f8-piksele.spec.ts",
         "tooling/e2e/tests/f8-wyglad.spec.ts"
       ],
-      "lastTouched": "5a2b91c",
+      "lastTouched": "02b5784",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -118,7 +119,7 @@
       "e2e": [
         "tooling/e2e/tests/f10-pytania.spec.ts"
       ],
-      "lastTouched": "da2dfe4",
+      "lastTouched": "be82360",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -130,7 +131,7 @@
         "tooling/e2e/tests/f11-bilety.spec.ts",
         "tooling/e2e/tests/f11-skaner.spec.ts"
       ],
-      "lastTouched": "da2dfe4",
+      "lastTouched": "be82360",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -163,7 +164,7 @@
       "e2e": [
         "tooling/e2e/tests/f14-materialy.spec.ts"
       ],
-      "lastTouched": "da2dfe4",
+      "lastTouched": "be82360",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -174,7 +175,7 @@
       "e2e": [
         "tooling/e2e/tests/f15-statystyki.spec.ts"
       ],
-      "lastTouched": "da2dfe4",
+      "lastTouched": "be82360",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -208,7 +209,7 @@
         "tooling/e2e/tests/f18-program.spec.ts",
         "tooling/e2e/tests/f18-szczegoly-punktu.spec.ts"
       ],
-      "lastTouched": "da2dfe4",
+      "lastTouched": "be82360",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -219,7 +220,7 @@
       "e2e": [
         "tooling/e2e/tests/f19-prelegenci.spec.ts"
       ],
-      "lastTouched": "da2dfe4",
+      "lastTouched": "be82360",
       "openTasks": 0,
       "plans": [
         "docs/superpowers/plans/2026-11-22-materialy.md"
@@ -232,7 +233,7 @@
       "e2e": [
         "tooling/e2e/tests/f20-ankiety.spec.ts"
       ],
-      "lastTouched": "da2dfe4",
+      "lastTouched": "be82360",
       "openTasks": 0,
       "plans": [
         "docs/superpowers/plans/2026-11-22-ankiety.md"
@@ -320,7 +321,7 @@
       "e2e": [
         "tooling/e2e/tests/f28-akcje-grupowe.spec.ts"
       ],
-      "lastTouched": "da2dfe4",
+      "lastTouched": "be82360",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -331,7 +332,7 @@
       "e2e": [
         "tooling/e2e/tests/f29-pomocnik.spec.ts"
       ],
-      "lastTouched": "ce67ff0",
+      "lastTouched": "be82360",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -342,7 +343,7 @@
       "e2e": [
         "tooling/e2e/tests/f30-akceptacja.spec.ts"
       ],
-      "lastTouched": "da2dfe4",
+      "lastTouched": "be82360",
       "openTasks": 0,
       "plans": [],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
@@ -375,7 +376,7 @@
       "e2e": [
         "tooling/e2e/tests/f33-sesje.spec.ts"
       ],
-      "lastTouched": "da2dfe4",
+      "lastTouched": "be82360",
       "openTasks": 0,
       "plans": [
         "docs/superpowers/plans/2026-11-22-sesje.md"
@@ -421,7 +422,7 @@
       "e2e": [
         "tooling/e2e/tests/f37-wyglad-dostepnosc.spec.ts"
       ],
-      "lastTouched": "0e445ad",
+      "lastTouched": "be82360",
       "openTasks": 0,
       "plans": [
         "docs/superpowers/plans/2026-12-14-wyglad-dostepnosc.md"
@@ -431,5 +432,5 @@
       "totalTasks": 5
     }
   },
-  "revision": "7ec29ea"
+  "revision": "02b5784"
 }
