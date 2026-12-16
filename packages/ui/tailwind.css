@@ -304,7 +304,8 @@
 }
 
 :root[data-contrast="high"] .text-manela,
-:root[data-contrast="high"] .bg-navy.text-green {
+:root[data-contrast="high"] .bg-navy.text-green,
+:root[data-contrast="high"] .bg-navy .text-green {
 	color: #ffffff !important;
 }
 

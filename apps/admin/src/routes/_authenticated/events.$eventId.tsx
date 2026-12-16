@@ -158,10 +158,14 @@ function AdminEventDetailPage() {
 			: []),
 	] as const;
 	const sectionPanelClass = "hidden data-[state=active]:block scroll-mt-20";
+	// A tab can disappear when access drops from manage to check-in.
+	const shownSection = sections.some((section) => section.id === activeSection)
+		? activeSection
+		: "przeglad";
 	return (
 		<div className="flex flex-col gap-6">
 			<Tabs
-				value={activeSection}
+				value={shownSection}
 				onValueChange={handleSectionChange}
 				className="gap-6"
 			>
