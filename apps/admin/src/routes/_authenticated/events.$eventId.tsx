@@ -77,20 +77,26 @@ export const Route = createFileRoute("/_authenticated/events/$eventId")({
 
 function AdminEventDetailPage() {
 	const [activeSection, setActiveSection] = useState("przeglad");
-	const [scrollTarget, setScrollTarget] = useState<string>();
+	const [scrollPending, setScrollPending] = useState(false);
 	useEffect(() => {
-		if (!scrollTarget) {
+		if (!scrollPending) {
 			return;
 		}
-		document.getElementById(scrollTarget)?.scrollIntoView({
-			behavior: "smooth",
-			block: "start",
-		});
-		setScrollTarget(undefined);
-	}, [scrollTarget]);
+		// Radix owns the panels' ids (the tabs' aria-controls), so find the shown panel by state.
+		const reduceMotion =
+			document.documentElement.dataset.motion === "reduced" ||
+			window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		document
+			.querySelector('[role="tabpanel"][data-state="active"]')
+			?.scrollIntoView({
+				behavior: reduceMotion ? "auto" : "smooth",
+				block: "start",
+			});
+		setScrollPending(false);
+	}, [scrollPending]);
 	const handleSectionChange = (next: string) => {
 		setActiveSection(next);
-		setScrollTarget(next);
+		setScrollPending(true);
 	};
 
 	const { eventId } = Route.useParams();
@@ -173,16 +179,10 @@ function AdminEventDetailPage() {
 						</TabsTrigger>
 					))}
 				</TabsList>
-				<TabsContent
-					id="przeglad"
-					value="przeglad"
-					forceMount
-					className={sectionPanelClass}
-				>
+				<TabsContent value="przeglad" forceMount className={sectionPanelClass}>
 					<EventSummaryCard event={event} onChanged={handleChanged} />
 				</TabsContent>
 				<TabsContent
-					id="statystyki"
 					value="statystyki"
 					forceMount
 					className={sectionPanelClass}
@@ -192,12 +192,7 @@ function AdminEventDetailPage() {
 						ended={noShowsCounted(event)}
 					/>
 				</TabsContent>
-				<TabsContent
-					id="zapisani"
-					value="zapisani"
-					forceMount
-					className={sectionPanelClass}
-				>
+				<TabsContent value="zapisani" forceMount className={sectionPanelClass}>
 					<div className="flex flex-col gap-8">
 						{canManage ? <GroupsList groups={groups} /> : null}
 						<RegistrantsList
@@ -213,7 +208,6 @@ function AdminEventDetailPage() {
 				{canManage ? (
 					<>
 						<TabsContent
-							id="program"
 							value="program"
 							forceMount
 							className={sectionPanelClass}
@@ -230,7 +224,6 @@ function AdminEventDetailPage() {
 							/>
 						</TabsContent>
 						<TabsContent
-							id="materialy"
 							value="materialy"
 							forceMount
 							className={sectionPanelClass}
@@ -244,7 +237,6 @@ function AdminEventDetailPage() {
 							/>
 						</TabsContent>
 						<TabsContent
-							id="pytania"
 							value="pytania"
 							forceMount
 							className={sectionPanelClass}
@@ -256,7 +248,6 @@ function AdminEventDetailPage() {
 							</div>
 						</TabsContent>
 						<TabsContent
-							id="organizatorzy"
 							value="organizatorzy"
 							forceMount
 							className={sectionPanelClass}

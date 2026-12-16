@@ -35,6 +35,7 @@ export const darkPalette = {
 	foreground: "#F8FAFC",
 	mutedForeground: "#CBD5E1",
 	accent: "#34D399",
+	destructive: "#FCA5A5",
 } as const;
 
 export type PaletteColor = keyof typeof palette;
@@ -89,6 +90,8 @@ export const DARK_TEXT_PAIRS: [string, string][] = [
 	[darkPalette.foreground, darkPalette.background],
 	[darkPalette.mutedForeground, darkPalette.card],
 	[darkPalette.accent, darkPalette.sidebar],
+	[darkPalette.destructive, darkPalette.background],
+	[darkPalette.destructive, darkPalette.card],
 ];
 
 function luminance(hex: string): number {

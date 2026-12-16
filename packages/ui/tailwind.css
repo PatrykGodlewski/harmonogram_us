@@ -223,7 +223,33 @@
 }
 
 :root.dark [class~="hover:bg-white"]:hover,
-:root.dark [class~="hover:bg-purple"]:hover {
+:root.dark [class~="hover:bg-purple"]:hover,
+:root.dark [class~="hover:bg-cream"]:hover,
+:root.dark a[class~="[a&]:hover:bg-purple"]:hover {
+	background-color: var(--accent);
+}
+
+:root.dark [class~="hover:text-navy"]:hover {
+	color: var(--foreground);
+}
+
+/* Navy focus outlines and the brand red disappear on a dark background. */
+:root.dark [class~="focus-visible:outline-navy"]:focus-visible {
+	outline-color: var(--ring);
+}
+
+:root.dark .text-destructive {
+	color: #fca5a5;
+}
+
+/* Tabs color themselves with state variants and an opacity class, which the rules above miss. */
+:root.dark [class~="bg-manela/95"] {
+	background-color: var(--background);
+}
+
+:root.dark [data-slot="tabs-trigger"][data-state="active"] {
+	border-color: var(--border);
+	border-bottom-color: var(--accent);
 	background-color: var(--accent);
 }
 
@@ -368,6 +394,15 @@ html[data-motion="reduced"]::view-transition-new(*) {
 	scroll-behavior: auto !important;
 	animation: none !important;
 	transition-duration: 0.01ms !important;
+}
+
+/* Tailwind's motion variants follow only the system setting; make them follow this one too. */
+html[data-motion="reduced"] [class~="motion-safe:overflow-hidden"] {
+	overflow-x: auto;
+}
+
+html[data-motion="reduced"] [class~="motion-reduce:hidden"] {
+	display: none;
 }
 
 @layer base {

@@ -17,7 +17,7 @@ import {
 	getEventLocations,
 	getEventTypes,
 } from "@repo/db/queries/lookups";
-import { queryOptions } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { adminMiddleware } from "../auth/admin-middleware";
 import { assertCanCheckIn, assertCanManageEvent } from "../auth/event-access";
@@ -99,6 +99,8 @@ export const adminEventsQueryOptions = ({
 					...(search ? { search } : {}),
 				},
 			}),
+		// Keep the current page and its pagination on screen while the next one loads.
+		placeholderData: keepPreviousData,
 	});
 
 export const fetchAdminEventTypesServer = adminQueryFn.handler(async () =>

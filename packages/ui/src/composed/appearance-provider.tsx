@@ -1,5 +1,6 @@
 "use client";
 
+import { ScriptOnce } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import {
 	createContext,
@@ -11,6 +12,7 @@ import {
 } from "react";
 import {
 	APPEARANCE_STORAGE_KEY,
+	APPLY_SAVED_APPEARANCE_SCRIPT,
 	type AppearancePreferences,
 	DEFAULT_APPEARANCE_PREFERENCES,
 	parseAppearancePreferences,
@@ -30,8 +32,11 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
 		DEFAULT_APPEARANCE_PREFERENCES,
 	);
 	const [storageUnavailable, setStorageUnavailable] = useState(false);
+	// Until the saved preferences are read, leave <html> as the pre-paint script set it.
+	const [loaded, setLoaded] = useState(false);
 
 	useEffect(() => {
+		setLoaded(true);
 		let storedPreferences: string | null;
 		try {
 			storedPreferences = window.localStorage.getItem(APPEARANCE_STORAGE_KEY);
@@ -61,6 +66,9 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
 	}, []);
 
 	useEffect(() => {
+		if (!loaded) {
+			return;
+		}
 		const root = document.documentElement;
 		const systemColorScheme = window.matchMedia("(prefers-color-scheme: dark)");
 		const applyPreferences = () => {
@@ -83,7 +91,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
 		systemColorScheme.addEventListener("change", applyPreferences);
 		return () =>
 			systemColorScheme.removeEventListener("change", applyPreferences);
-	}, [preferences]);
+	}, [loaded, preferences]);
 
 	const updatePreferences = useCallback(
 		(patch: Partial<AppearancePreferences>) => {
@@ -109,6 +117,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
 
 	return (
 		<AppearanceContext.Provider value={contextValue}>
+			<ScriptOnce>{APPLY_SAVED_APPEARANCE_SCRIPT}</ScriptOnce>
 			{children}
 		</AppearanceContext.Provider>
 	);
