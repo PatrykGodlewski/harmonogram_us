@@ -21,6 +21,9 @@ import {
 import { getLocale } from "@repo/i18n/paraglide/runtime";
 import { findOverlaps } from "@repo/ui/agenda";
 import { Checkerboard } from "@repo/ui/composed/brand/checkerboard";
+import { NumberTicker } from "@repo/ui/composed/brand/number-ticker";
+import { PixelHeading } from "@repo/ui/composed/brand/pixel-heading";
+import { SectionCard } from "@repo/ui/composed/brand/section-card";
 import { languageName } from "@repo/ui/languages";
 import { formatEventDayLong, formatEventTime } from "@repo/ui/time";
 import { useSearch } from "@tanstack/react-router";
@@ -82,9 +85,12 @@ export function AgendaItemPage({
 					<span>{item.typeLabel ?? event.typeLabel}</span>
 					<span className="truncate">{event.title}</span>
 				</p>
-				<h1 className="animate-pixel-reveal p-5 text-[clamp(1.75rem,6vw,3rem)] leading-tight sm:p-8">
+				<PixelHeading
+					level={1}
+					className="p-5 text-[clamp(1.75rem,6vw,3rem)] leading-tight sm:p-8"
+				>
 					{item.title}
-				</h1>
+				</PixelHeading>
 				{item.hasImage && item.imageAlt ? (
 					<img
 						src={`/api/agenda-items/${item.id}/image${invite ? `?invite=${encodeURIComponent(invite)}` : ""}`}
@@ -212,7 +218,7 @@ function ItemSeats({
 				aria-live="polite"
 				aria-atomic="true"
 			>
-				{Math.max(remaining, 0)} / {max}
+				<NumberTicker value={Math.max(remaining, 0)} /> / {max}
 				{remaining <= 0 ? ` · ${event_details_full()}` : ""}
 			</span>
 			<span className="font-mono text-xs text-muted-foreground">
@@ -225,17 +231,10 @@ function ItemSeats({
 }
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
-	const headingId = useId();
 	return (
-		<section
-			aria-labelledby={headingId}
-			className="flex flex-col gap-3 border border-navy bg-white p-4 sm:p-6"
-		>
-			<h2 id={headingId} className="text-xl">
-				{title}
-			</h2>
-			{children}
-		</section>
+		<SectionCard heading={title} level={2}>
+			<div className="flex flex-col gap-3 p-4 sm:p-6">{children}</div>
+		</SectionCard>
 	);
 }
 

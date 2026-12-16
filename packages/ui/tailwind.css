@@ -44,9 +44,9 @@
 	--sidebar-foreground: var(--manela);
 	--sidebar-primary: var(--green);
 	--sidebar-primary-foreground: var(--navy);
-	--sidebar-accent: #1f3a45;
+	--sidebar-accent: var(--slate);
 	--sidebar-accent-foreground: var(--manela);
-	--sidebar-border: #2b4a56;
+	--sidebar-border: var(--slate);
 	--sidebar-ring: var(--green);
 }
 
@@ -375,6 +375,10 @@
 	outline-offset: 3px;
 }
 
+:root[data-contrast="high"] .inset-focus:focus-visible {
+	outline-offset: -3px;
+}
+
 :root[data-contrast="high"]:not(.dark) .bg-navy :focus-visible {
 	outline-color: #ffffff !important;
 }
@@ -453,12 +457,39 @@ html[data-motion="reduced"] [class~="motion-reduce:hidden"] {
 	}
 }
 .animate-pixel-reveal {
-	animation: pixel-reveal 700ms steps(10, end) both;
+	animation: pixel-reveal 300ms steps(6, end) both;
 }
 
-/* Scroll reveal: items rise into place as they enter the viewport (scroll-driven).
-   Movement only, no fade: text keeps full contrast at every moment. */
-@keyframes rise-in {
+/* Checkerboards uncover from their solid side once, on a full page load. */
+@keyframes checker-reveal {
+	from {
+		clip-path: inset(0 0 0 100%);
+	}
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+.animate-checker-reveal {
+	animation: checker-reveal 400ms steps(8, end) both;
+}
+
+/* A changed count draws itself upward in a few steps. */
+@keyframes number-tick {
+	from {
+		clip-path: inset(100% 0 0 0);
+	}
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+.animate-number-tick {
+	animation: number-tick 320ms steps(4, end) both;
+}
+
+/* Stagger: the first cards of a list rise into place one after another, once per page load.
+   --stagger-index orders them; a list mounted later sets --stagger-elapsed to join the run in
+   progress, so a remount continues it and a late one shows the end state. Movement only. */
+@keyframes stagger-in {
 	from {
 		transform: translateY(24px);
 	}
@@ -466,12 +497,17 @@ html[data-motion="reduced"] [class~="motion-reduce:hidden"] {
 		transform: none;
 	}
 }
-@supports (animation-timeline: view()) {
-	.scroll-reveal {
-		animation: rise-in linear both;
-		animation-timeline: view();
-		animation-range: entry 0% cover 25%;
-	}
+.stagger-in {
+	animation: stagger-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	animation-delay: calc(
+		var(--stagger-index, 0) * 40ms - var(--stagger-elapsed, 0ms)
+	);
+}
+
+/* The entry animations above play only on a full page load: once the router has navigated
+   (NavigationMarker), what mounts shows its final state at once. */
+html[data-navigated] :is(.animate-pixel-reveal, .animate-checker-reveal, .stagger-in) {
+	animation: none;
 }
 
 /* Idle animation: pixels flip on and off slowly, in steps. It animates
@@ -494,7 +530,7 @@ html[data-motion="reduced"] [class~="motion-reduce:hidden"] {
 
 /* View transition: the event title travels from its card to the event page. */
 ::view-transition-group(*) {
-	animation-duration: 280ms;
+	animation-duration: 160ms;
 	animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -507,7 +543,18 @@ html[data-motion="reduced"] [class~="motion-reduce:hidden"] {
 	.animate-marquee,
 	.animate-pixel-reveal,
 	.animate-pixel-flip,
-	.scroll-reveal {
+	.animate-checker-reveal,
+	.animate-number-tick,
+	.stagger-in {
+		animation: none !important;
+	}
+	/* The enter and exit animations of dialogs, sheets, menus, selects and tooltips
+	   (tailwindcss-animate, usually behind a `data-[state=…]:` variant) and the skeleton pulse.
+	   Radix unmounts a closed overlay at once when it has no exit animation.
+	   The loading toast's spinner is not covered: it keeps turning. */
+	[class*="animate-in"],
+	[class*="animate-out"],
+	[class*="animate-pulse"] {
 		animation: none !important;
 	}
 	*,

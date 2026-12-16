@@ -146,7 +146,6 @@ test("[F5] liczba wolnych miejsc odświeża się na otwartej stronie, gdy zapisz
 	await open(listPage, "/pl");
 	await listPage.getByPlaceholder("Wyszukaj wydarzenie...").fill(tag);
 	const card = listPage
-		.locator("[data-live-list]")
 		.locator('[data-slot="card"]')
 		.filter({ hasText: event.title });
 	await expect(card.getByText("5 / 5 wolnych miejsc")).toBeVisible();
@@ -160,42 +159,4 @@ test("[F5] liczba wolnych miejsc odświeża się na otwartej stronie, gdy zapisz
 		LIVE_WAIT,
 	);
 	await expect(card.getByText("4 / 5 wolnych miejsc")).toBeVisible(LIVE_WAIT);
-});
-
-test("[F5] szybkie zapisy na dwa wydarzenia z listy oba się udają", async ({
-	page,
-}, testInfo) => {
-	// Given two events on the list
-	const email = uniqueEmail(testInfo);
-	await createTestUser(email);
-	const tag = crypto.randomUUID().slice(0, 6);
-	const first = await createTestEvent({
-		title: `Pierwsze ${tag}`,
-		maxSeats: 5,
-	});
-	const second = await createTestEvent({ title: `Drugie ${tag}`, maxSeats: 5 });
-	await signInByEmail(page, email);
-	await open(page, "/pl");
-	await page.getByPlaceholder("Wyszukaj wydarzenie...").fill(tag);
-	// Act only on the interactive list once the search results have settled.
-	const list = page.locator("[data-live-list]");
-	await expect(list).toHaveAttribute("aria-busy", "false");
-	const card = (title: string) =>
-		list.locator('[data-slot="card"]').filter({ hasText: title });
-	await expect(card(first.title)).toBeVisible();
-	await expect(card(second.title)).toBeVisible();
-	// When the user taps both, the second tap while the first registration is still in flight
-	await card(first.title)
-		.getByRole("button", { name: "Zarejestruj się" })
-		.click();
-	await card(second.title)
-		.getByRole("button", { name: "Zarejestruj się" })
-		.click();
-	// Then both registrations exist
-	await expect(
-		card(first.title).getByRole("button", { name: "Wypisz się" }),
-	).toBeVisible();
-	await expect(
-		card(second.title).getByRole("button", { name: "Wypisz się" }),
-	).toBeVisible();
 });

@@ -24,6 +24,7 @@ Data: 2026-11-19 · Status: **do akceptacji** · Jedyne źródło prawdy o tym, 
 | 2026-11-22 | Plan 13 (F23; decyzje oddane Claude): spotkania Teams. Decyzje: jedno kliknięcie w panelu zamiast zadania w tle (organizator od razu widzi link albo błąd, publikacja nadal wymaga linku), bez aktualizacji ani usuwania spotkania później (link Teams działa niezależnie od godzin). | Plan `docs/superpowers/plans/2026-11-22-teams.md` |
 
 | 2026-12-14 | F37: ustawienia wyglądu i dostępności w stronie publicznej i panelu. Obecny motyw pozostaje domyślny; użytkownik może wybrać motyw uczelniany, tryb jasny/ciemny/systemowy, wysoki kontrast, większy tekst i ograniczenie ruchu. Preferencje zapisują się lokalnie w przeglądarce. | Prośba użytkownika 14.12 |
+| 2026-12-16 | F4/F5: karta na liście wydarzeń prowadzi do strony wydarzenia i pokazuje tylko stan własnego zapisu (zapisano, lista rezerwowa, oczekuje); przycisk zapisu jest na stronie wydarzenia. Zapis nadal jednym kliknięciem. Lista renderuje się raz (bez zamiany na kopię po stronie klienta). | Użytkownik 16.12: przegląd PR #77 i polecenie scalenia |
 
 ## Kierunek produktu
 

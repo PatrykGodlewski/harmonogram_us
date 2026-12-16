@@ -14,6 +14,7 @@ import { AdminHeader } from "@repo/ui/composed/admin-header";
 import { AppearanceProvider } from "@repo/ui/composed/appearance-provider";
 import { HumanCheckProvider } from "@repo/ui/composed/auth/human-check";
 import { HydrationMarker } from "@repo/ui/composed/hydration-marker";
+import { NavigationMarker } from "@repo/ui/composed/navigation-marker";
 import type { QueryClient } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import {
@@ -81,6 +82,7 @@ function RootComponent() {
 			<Outlet />
 			<Toaster />
 			<HydrationMarker />
+			<NavigationMarker />
 		</AppearanceProvider>
 	);
 }
