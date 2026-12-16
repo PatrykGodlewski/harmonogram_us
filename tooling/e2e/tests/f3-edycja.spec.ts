@@ -96,7 +96,8 @@ test("[F3] lista wydarzeń ma numerowane strony, sortowanie i filtr statusu @org
 		role: "organizer",
 		password,
 	});
-	const titlePrefix = `Strony ${randomBytes(4).toString("hex")}`;
+	const tag = randomBytes(4).toString("hex");
+	const titlePrefix = `Strony ${tag}`;
 	const createdEvents = await Promise.all(
 		Array.from({ length: 21 }, (_, index) =>
 			createTestEvent({
@@ -110,10 +111,17 @@ test("[F3] lista wydarzeń ma numerowane strony, sortowanie i filtr statusu @org
 
 	await signInAsAdmin(page, email, password);
 	await open(page, adminUrl("/pl/events"));
+	// The search is debounced and sends the list back to page 1, so wait until its request
+	// has answered: the unfiltered first page can already hold only these events.
+	const searched = page.waitForResponse(
+		(response) =>
+			response.request().url().includes(tag) ||
+			(response.request().postData() ?? "").includes(tag),
+	);
 	await page.getByLabel("Szukaj wydarzenia").fill(titlePrefix);
+	await searched;
 
 	const eventList = page.getByRole("list", { name: "Wydarzenia" });
-	// The unfiltered list also has 20 rows: wait for the debounced search first.
 	await expect(
 		eventList.getByRole("listitem").filter({ hasNotText: titlePrefix }),
 	).toHaveCount(0);
