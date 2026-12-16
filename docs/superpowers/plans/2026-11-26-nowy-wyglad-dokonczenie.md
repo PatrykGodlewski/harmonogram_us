@@ -182,9 +182,9 @@ Verification: typecheck and lint of `web` and `@repo/ui`; `pnpm --filter web bui
 
 ## Verification summary
 
-- Verified: 2026-12-16, branch at `4217c1f` (`main` at `bf170ff` merged in; #75 session folding, #76 shorter motion and #77 single-render home list squash-merged into this branch).
+- Verified: 2026-12-16, branch at `59c9c73` (`main` at `a82d798` merged in, after #78; #75 session folding, #76 shorter motion and #77 single-render home list squash-merged into this branch).
 - Scope: Tasks 1–5 and the follow-ups recorded in Findings (action bar, reconciliation with F37). Tasks 6–9 (panel screens, remaining public screens) were not built; the panel event page has since been reworked on `main` (#72), so they need a new plan.
 - Checks: `pnpm validate --only lint,typecheck,test,build,rust` all passed; the first full run's e2e gate failed because the e2e images were rebuilt from another worktree in the middle of it, and the rerun under the e2e lock passed.
-- Acceptance: `pnpm validate --only e2e` on freshly built images: 273 passed, 1 skipped (both projects). The new `[F8] nowy wygląd: działania wydarzenia w jednym pasku karty` failed with the change stashed.
+- Acceptance: `pnpm validate --only e2e` on freshly built images: 273 passed, 1 skipped (both projects) before merging #78; after it, 283 passed, 1 skipped, and `f23-teams` (6) passed once the Teams stand-in container was restarted to load the stand-in #78 changed. The new `[F8] nowy wygląd: działania wydarzenia w jednym pasku karty` failed with the change stashed.
 - Review: two fresh-context reviews (base; #75–#77). Fixed: high-contrast focus outlines of filter cells and folded sessions no longer clipped; tooltip arrow follows the theme; leftover scroll reveal class, CSS and assertion removed; root markers render once; tests that waited for the removed live list or registered from the list follow the new list; a waitlist badge without a position reads „Lista rezerwowa”. Left as is: popover hard shadows stay navy in dark mode (cosmetic, the border remains); a shared `useIsClient` helper and the `RULED_CELL` duplication (small, separate refactor).
 - Behaviour change: home cards no longer register; registration is on the event page (spec decision 2026-12-16).
