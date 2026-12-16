@@ -545,8 +545,7 @@ html[data-navigated] :is(.animate-pixel-reveal, .animate-checker-reveal, .stagge
 	.animate-pixel-flip,
 	.animate-checker-reveal,
 	.animate-number-tick,
-	.stagger-in,
-	.scroll-reveal {
+	.stagger-in {
 		animation: none !important;
 	}
 	/* The enter and exit animations of dialogs, sheets, menus, selects and tooltips

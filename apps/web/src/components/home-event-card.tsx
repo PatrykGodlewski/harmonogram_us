@@ -33,7 +33,7 @@ const STRIPS = ["bg-cream", "bg-purple", "bg-green"] as const;
 export const RULED_GRID = "grid pt-px pl-px md:grid-cols-2";
 export const RULED_CELL = "-mt-px -ml-px border border-navy";
 
-/** The first cards stagger in; later ones rise as they scroll into view. */
+/** The first cards stagger in; later ones show at once. */
 const STAGGERED = 6;
 
 let staggerStartedAt: number | undefined;
@@ -102,16 +102,12 @@ export function HomeEventCard({
 			data-slot="card"
 			className={cn(
 				RULED_CELL,
-				// `clip`, not `hidden`: the scroll reveal inside must keep the page as its scroller.
 				"relative flex flex-col overflow-clip bg-white transition-[translate,box-shadow] duration-150 ease-out focus-within:z-10 focus-within:-translate-x-1 focus-within:-translate-y-1 focus-within:shadow-[6px_6px_0_0_var(--navy)] hover:z-10 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[6px_6px_0_0_var(--navy)]",
 			)}
 		>
 			{/* The contents rise inside the cell, so the grid lines never part while they move. */}
 			<div
-				className={cn(
-					"flex flex-1 flex-col",
-					stagger ? "stagger-in" : "scroll-reveal",
-				)}
+				className={cn("flex flex-1 flex-col", stagger && "stagger-in")}
 				style={stagger}
 			>
 				<div

@@ -76,11 +76,7 @@ function RootComponent() {
 	return (
 		<AppearanceProvider>
 			{isWidget ? (
-				<>
-					<Outlet />
-					<HydrationMarker />
-					<NavigationMarker />
-				</>
+				<Outlet />
 			) : (
 				<>
 					<ReactQueryDevtools buttonPosition="bottom-right" />
@@ -88,10 +84,10 @@ function RootComponent() {
 					<Outlet />
 					<SiteFooter />
 					<Toaster />
-					<HydrationMarker />
-					<NavigationMarker />
 				</>
 			)}
+			<HydrationMarker />
+			<NavigationMarker />
 		</AppearanceProvider>
 	);
 }
