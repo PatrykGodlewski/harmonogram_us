@@ -10,6 +10,7 @@ import {
 import { getLocale } from "@repo/i18n/paraglide/runtime";
 import { createStudentsRootDocumentHead } from "@repo/router-utils/metadata/students-root-document-head";
 import { Toaster } from "@repo/ui/components/sonner";
+import { AppearanceProvider } from "@repo/ui/composed/appearance-provider";
 import { HumanCheckProvider } from "@repo/ui/composed/auth/human-check";
 import { Header } from "@repo/ui/composed/header";
 import { HydrationMarker } from "@repo/ui/composed/hydration-marker";
@@ -72,25 +73,26 @@ function RootComponent() {
 	const { user } = Route.useRouteContext();
 	// The embeddable widget (F24) is only its list: no site chrome.
 	const isWidget = useMatch({ from: "/widget", shouldThrow: false });
-	if (isWidget) {
-		return (
-			<>
-				<Outlet />
-				<HydrationMarker />
-				<NavigationMarker />
-			</>
-		);
-	}
 	return (
-		<>
-			<ReactQueryDevtools buttonPosition="bottom-right" />
-			<Header user={user} />
-			<Outlet />
-			<SiteFooter />
-			<Toaster />
-			<HydrationMarker />
-			<NavigationMarker />
-		</>
+		<AppearanceProvider>
+			{isWidget ? (
+				<>
+					<Outlet />
+					<HydrationMarker />
+					<NavigationMarker />
+				</>
+			) : (
+				<>
+					<ReactQueryDevtools buttonPosition="bottom-right" />
+					<Header user={user} />
+					<Outlet />
+					<SiteFooter />
+					<Toaster />
+					<HydrationMarker />
+					<NavigationMarker />
+				</>
+			)}
+		</AppearanceProvider>
 	);
 }
 

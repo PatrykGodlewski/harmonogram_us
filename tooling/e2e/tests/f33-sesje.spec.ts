@@ -9,7 +9,7 @@ import {
 	createTestUser,
 	uniqueEmail,
 } from "../fixtures/data";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 async function chooseRoom(page: Page, dialog: Locator, room: string) {
 	await dialog.getByLabel("Sala / pokój").click();
@@ -34,6 +34,7 @@ test("[F33] organizator dzieli program na sesje, wchodzi do sesji i kopiuje ją 
 	const event = await createTestEvent({ organizerId: organizer.id });
 	await signInAsAdmin(page, email, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Program");
 	const programme = page.getByRole("region", { name: "Program" });
 
 	// A session with its theme, time and room
@@ -82,6 +83,7 @@ test("[F33] organizator dzieli program na sesje, wchodzi do sesji i kopiuje ją 
 	).toBeVisible();
 	await dialog.getByRole("button", { name: "Anuluj" }).click();
 	await page.getByRole("link", { name: "Wróć do wydarzenia" }).click();
+	await openEventSection(page, "Program");
 
 	// A copy at 13:00 in the other room
 	await original
@@ -119,6 +121,7 @@ test("[F33] organizator dzieli program na sesje, wchodzi do sesji i kopiuje ją 
 	await dialog.getByRole("button", { name: "Zapisz" }).click();
 	await expect(dialog).toBeHidden();
 	await page.getByRole("link", { name: "Wróć do wydarzenia" }).click();
+	await openEventSection(page, "Program");
 	await original
 		.filter({ hasText: labA })
 		.getByRole("link", { name: "Otwórz sesję Ćwiczenia" })
@@ -131,6 +134,7 @@ test("[F33] organizator dzieli program na sesje, wchodzi do sesji i kopiuje ją 
 			}),
 	).toBeVisible();
 	await page.getByRole("link", { name: "Wróć do wydarzenia" }).click();
+	await openEventSection(page, "Program");
 
 	// Deleting the copy says what goes with it
 	await copy.getByRole("button", { name: "Usuń sesję Ćwiczenia" }).click();
@@ -418,6 +422,7 @@ test("[F33] organizator widzi dni programu i daty sesji @organizator", async ({
 	const { event, dayName } = await festival(organizer.id);
 	await signInAsAdmin(page, email, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Program");
 	const programme = page.getByRole("region", { name: "Program" });
 	for (const day of [0, 1, 2]) {
 		await expect(

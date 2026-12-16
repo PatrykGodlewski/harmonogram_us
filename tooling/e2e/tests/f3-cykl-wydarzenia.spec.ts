@@ -6,7 +6,7 @@ import { events } from "@repo/db/schema/events";
 import { eq } from "drizzle-orm";
 import { adminUrl, signInAsAdmin, signInByEmail } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 /** Wall-clock parts in Warsaw, `days` from now, for datetime-local/date/time inputs. */
 function warsawInput(days: number, time: string) {
@@ -38,6 +38,7 @@ async function createEventInAdmin(page: Page, title: string) {
 }
 
 async function addAgendaItemInAdmin(page: Page, title: string) {
+	await openEventSection(page, "Program");
 	await page.getByRole("button", { name: "Dodaj punkt" }).click();
 	const dialog = page.getByRole("dialog");
 	await dialog.getByLabel("Tytuł").fill(title);
@@ -90,6 +91,7 @@ test("[F3] pełny cykl: admin tworzy, uczestnik się zapisuje, wydarzenie się k
 
 	// And the admin sees the registrant
 	await page.reload();
+	await openEventSection(page, "Zapisani");
 	await expect(page.getByText(participantEmail)).toBeVisible();
 
 	// When the event ends
@@ -115,12 +117,13 @@ test("[F3] pełny cykl: admin tworzy, uczestnik się zapisuje, wydarzenie się k
 	await page.getByLabel("Szukaj wydarzenia").fill(toDelete.title);
 	page.once("dialog", (dialog) => void dialog.accept());
 	await page
-		.getByRole("row")
+		.getByRole("listitem")
 		.filter({ hasText: toDelete.title })
 		.getByRole("button", { name: "Usuń" })
 		.click();
+	await expect(page.getByText("Usunięto pomyślnie")).toBeVisible();
 	await expect(
-		page.getByRole("row").filter({ hasText: toDelete.title }),
+		page.getByRole("listitem").filter({ hasText: toDelete.title }),
 	).toHaveCount(0);
 
 	// Then it disappears from the participant's account and its page says it's gone

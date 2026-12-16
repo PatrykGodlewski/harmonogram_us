@@ -11,6 +11,7 @@ import { getLocale } from "@repo/i18n/paraglide/runtime";
 import { createAdminRootDocumentHead } from "@repo/router-utils/metadata/admin-root-document-head";
 import { Toaster } from "@repo/ui/components/sonner";
 import { AdminHeader } from "@repo/ui/composed/admin-header";
+import { AppearanceProvider } from "@repo/ui/composed/appearance-provider";
 import { HumanCheckProvider } from "@repo/ui/composed/auth/human-check";
 import { HydrationMarker } from "@repo/ui/composed/hydration-marker";
 import { NavigationMarker } from "@repo/ui/composed/navigation-marker";
@@ -75,14 +76,14 @@ function RootComponent() {
 	const showHeader = !user || pathname === "/login" || pathname === "/logout";
 
 	return (
-		<>
+		<AppearanceProvider>
 			<ReactQueryDevtools buttonPosition="bottom-right" />
 			{showHeader ? <AdminHeader user={user} /> : null}
 			<Outlet />
 			<Toaster />
 			<HydrationMarker />
 			<NavigationMarker />
-		</>
+		</AppearanceProvider>
 	);
 }
 

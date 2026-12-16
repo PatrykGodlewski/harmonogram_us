@@ -7,7 +7,7 @@ import { events } from "@repo/db/schema/events";
 import { and, eq, inArray } from "drizzle-orm";
 import { adminUrl, signInAsAdmin } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 test("[F15] organizator widzi zapisanych, obecnych i nieobecnych @organizator", async ({
 	page,
@@ -49,6 +49,7 @@ test("[F15] organizator widzi zapisanych, obecnych i nieobecnych @organizator", 
 
 	await signInAsAdmin(page, email, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Statystyki");
 
 	const stats = page.getByRole("region", { name: "Statystyki" });
 	await expect(stats.getByRole("definition").nth(0)).toHaveText("4");
