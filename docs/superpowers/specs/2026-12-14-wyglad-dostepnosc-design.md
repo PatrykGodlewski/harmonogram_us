@@ -1,6 +1,6 @@
 # Wygląd i dostępność — F37
 
-Data: 2026-12-14. Status: **kryteria F37 zweryfikowane; pełne E2E repozytorium pozostaje niezaliczone**.
+Data: 2026-12-14. Status: **testy akceptacyjne F37 i pełne E2E przechodzą (16.12); reflow panelu przy większym tekście nie ma osobnego testu**.
 
 ## Cel
 

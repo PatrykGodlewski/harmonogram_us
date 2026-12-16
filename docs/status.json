@@ -427,9 +427,9 @@
         "docs/superpowers/plans/2026-12-14-wyglad-dostepnosc.md"
       ],
       "spec": "docs/superpowers/specs/2026-11-19-produkt-design.md",
-      "status": "w trakcie (14.12): testy akceptacyjne F37 przechodzą; pełne E2E repozytorium nadal ma 59 błędów",
+      "status": "w trakcie (16.12): testy akceptacyjne F37 i pełne E2E przechodzą",
       "totalTasks": 5
     }
   },
-  "revision": "0e445ad"
+  "revision": "7ec29ea"
 }

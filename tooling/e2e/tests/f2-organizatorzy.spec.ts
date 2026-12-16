@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { type Browser, expect, type Page, test } from "@playwright/test";
 import { adminUrl, signInAsAdmin } from "../fixtures/auth";
 import { createTestUser, uniqueEmail } from "../fixtures/data";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 function warsawDateTime(days: number, time: string) {
 	const date = new Intl.DateTimeFormat("sv-SE", {
@@ -48,6 +48,7 @@ test("[F2] organizator tworzy wydarzenie, dodaje współorganizatora, obcy nie m
 	await a.waitForURL(/\/events\/[^/]+$/);
 	await a.waitForURL(/\/events\/[^/]+$/);
 	const eventPath = new URL(a.url()).pathname;
+	await openEventSection(a, "Organizatorzy");
 	const organizers = a.getByRole("region", { name: "Organizatorzy" });
 	await createTestUser(coEmail);
 	await organizers.getByLabel("E-mail współorganizatora").fill(coEmail);

@@ -116,7 +116,7 @@ Kryterium „gotowe” to zawsze przechodzący test e2e `[Fn] …` z widocznym s
 
 | # | Funkcja | Co użytkownik może zrobić | Gotowe, gdy test e2e pokazuje, że… | Stan |
 |---|---|---|---|---|
-| F37 | Wygląd i dostępność | W stronie publicznej i panelu wybrać obecny lub uczelniany motyw (paleta i krój pisma), jasny/ciemny/systemowy tryb kolorów, wysoki kontrast, większy tekst i ograniczenie animacji. Ustawienia są lokalne dla przeglądarki i aplikacji. | ustawienia działają w obu aplikacjach, zmieniają widok, zachowują się po odświeżeniu i nie powodują naruszeń dostępności ani przewijania w poziomie | w trakcie (14.12): testy akceptacyjne F37 przechodzą; pełne E2E repozytorium nadal ma 59 błędów |
+| F37 | Wygląd i dostępność | W stronie publicznej i panelu wybrać obecny lub uczelniany motyw (paleta i krój pisma), jasny/ciemny/systemowy tryb kolorów, wysoki kontrast, większy tekst i ograniczenie animacji. Ustawienia są lokalne dla przeglądarki i aplikacji. | ustawienia działają w obu aplikacjach, zmieniają widok, zachowują się po odświeżeniu i nie powodują naruszeń dostępności ani przewijania w poziomie | w trakcie (16.12): testy akceptacyjne F37 i pełne E2E przechodzą |
 
 ### Później (tylko wpis, bez planu)
 

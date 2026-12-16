@@ -7,3 +7,15 @@ export async function open(page: Page, url: string): Promise<void> {
 		timeout: 15_000,
 	});
 }
+
+/** Shows one section of the panel's event page; the sections are tabs. */
+export async function openEventSection(
+	page: Page,
+	name: string,
+): Promise<void> {
+	const tab = page
+		.getByRole("tablist", { name: "Sekcje wydarzenia" })
+		.getByRole("tab", { name, exact: true });
+	await tab.click();
+	await expect(tab).toHaveAttribute("aria-selected", "true");
+}

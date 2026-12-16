@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { adminUrl, signInAsAdmin } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 test("[F19] punkt programu z prelegentem i linkiem jest na stronie wydarzenia @organizator", async ({
 	browser,
@@ -18,6 +18,7 @@ test("[F19] punkt programu z prelegentem i linkiem jest na stronie wydarzenia @o
 
 	await signInAsAdmin(page, email, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Program");
 	await page.getByRole("button", { name: "Dodaj punkt" }).click();
 	const dialog = page.getByRole("dialog");
 	await dialog.getByLabel("Tytuł").fill("Wykład otwierający");

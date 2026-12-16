@@ -3,7 +3,7 @@ import { type Browser, expect, type Page, test } from "@playwright/test";
 import { registerForEvent } from "@repo/db/queries/event-registrations";
 import { adminUrl, signInAsAdmin } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 async function panelAs(
 	browser: Browser,
@@ -32,6 +32,7 @@ test("[F29] pomocnik od wejścia skanuje i odhacza, ale nie edytuje wydarzenia @
 	// The organizer adds a helper for the door
 	const org = await panelAs(browser, `org-${base}`, password);
 	await open(org, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(org, "Organizatorzy");
 	const organizers = org.getByRole("region", { name: "Organizatorzy" });
 	await organizers.getByLabel("E-mail współorganizatora").fill(`pomoc-${base}`);
 	await organizers.getByRole("combobox", { name: "Rola" }).click();
@@ -53,6 +54,7 @@ test("[F29] pomocnik od wejścia skanuje i odhacza, ale nie edytuje wydarzenia @
 	await expect(
 		helper.getByRole("link", { name: "Skanuj bilety" }),
 	).toBeVisible();
+	await openEventSection(helper, "Zapisani");
 	await helper
 		.getByRole("listitem")
 		.filter({ hasText: `gosc-${base}` })

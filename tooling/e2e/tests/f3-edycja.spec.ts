@@ -113,6 +113,10 @@ test("[F3] lista wydarzeń ma numerowane strony, sortowanie i filtr statusu @org
 	await page.getByLabel("Szukaj wydarzenia").fill(titlePrefix);
 
 	const eventList = page.getByRole("list", { name: "Wydarzenia" });
+	// The unfiltered list also has 20 rows: wait for the debounced search first.
+	await expect(
+		eventList.getByRole("listitem").filter({ hasNotText: titlePrefix }),
+	).toHaveCount(0);
 	await expect(eventList.getByRole("listitem")).toHaveCount(20);
 	const secondPage = page.getByRole("button", { name: "Strona 2" });
 	await secondPage.click();

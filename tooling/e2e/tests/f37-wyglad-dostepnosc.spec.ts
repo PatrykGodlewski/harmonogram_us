@@ -56,7 +56,7 @@ test("[F37] uczestnik zmienia motyw i ustawienia dostępności @uczestnik", asyn
 			),
 		)
 		.toEqual([]);
-	await tabTo(page, "Close");
+	await tabTo(page, "Zamknij");
 
 	const body = page.locator("body");
 	await selectOption(page, "Motyw wyglądu", "Granatowy");
