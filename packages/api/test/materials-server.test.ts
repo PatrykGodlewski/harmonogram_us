@@ -3,10 +3,12 @@ import { db } from "@repo/db/client";
 import { EVENT_LINKS_LIMIT } from "@repo/db/queries/event-files";
 import { events } from "@repo/db/schema/events";
 import { eq } from "drizzle-orm";
+import { authUsers } from "@repo/db/schema/better-auth";
 import { createEvent, createUser, resetDb } from "../../db/test/helpers";
 import {
 	addEventMaterialLinkServer,
 	deleteEventFileServer,
+	removeEventMaterialLinkServer,
 } from "../src/admin/materials";
 import type { AuthenticatedUser } from "../src/auth/user";
 
@@ -42,6 +44,29 @@ async function admin(): Promise<AuthenticatedUser> {
 	};
 }
 
+async function stranger(): Promise<AuthenticatedUser> {
+	const id = await createUser();
+	await db.update(authUsers).set({ role: "organizer" }).where(eq(authUsers.id, id));
+	return {
+		id,
+		email: `${id}@example.test`,
+		hasPassword: true,
+		isAdmin: false,
+		role: "organizer",
+		hasPanelAccess: true,
+	};
+}
+
+async function eventLinks(eventId: string) {
+	const [row] = await db
+		.select({ materials: events.materials })
+		.from(events)
+		.where(eq(events.id, eventId));
+	return row?.materials;
+}
+
+const LINK = { label: "Strona", url: "https://example.test" };
+
 describe("materials server functions", () => {
 	it("deleting a file that is not the event's answers NOT_FOUND", async () => {
 		const user = await admin();
@@ -67,5 +92,51 @@ describe("materials server functions", () => {
 			message: "EVENT_LINKS_LIMIT",
 			status: 409,
 		});
+	});
+
+	it("removes a link by its index and answers removed: false for a stale one", async () => {
+		const user = await admin();
+		const eventId = await createEvent();
+		await db.update(events).set({ materials: [LINK] }).where(eq(events.id, eventId));
+		const call = removeEventMaterialLinkServer as unknown as Call;
+
+		await expect(call({ data: { eventId, index: 0, link: LINK }, user })).resolves.toEqual({
+			removed: true,
+		});
+		expect(await eventLinks(eventId)).toEqual([]);
+		await expect(call({ data: { eventId, index: 0, link: LINK }, user })).resolves.toEqual({
+			removed: false,
+		});
+	});
+
+	it("refuses an organiser who does not manage the event and changes nothing", async () => {
+		const user = await stranger();
+		const eventId = await createEvent();
+		await db.update(events).set({ materials: [LINK] }).where(eq(events.id, eventId));
+		const add = addEventMaterialLinkServer as unknown as Call;
+		const remove = removeEventMaterialLinkServer as unknown as Call;
+
+		await expect(add({ data: { eventId, link: LINK }, user })).rejects.toThrow("FORBIDDEN");
+		await expect(remove({ data: { eventId, index: 0, link: LINK }, user })).rejects.toThrow(
+			"FORBIDDEN",
+		);
+		expect(await eventLinks(eventId)).toEqual([LINK]);
+	});
+
+	it("rejects a negative index and a link without an address before any change", async () => {
+		const user = await admin();
+		const eventId = await createEvent();
+		await db.update(events).set({ materials: [LINK] }).where(eq(events.id, eventId));
+		const add = addEventMaterialLinkServer as unknown as Call;
+		const remove = removeEventMaterialLinkServer as unknown as Call;
+
+		// The validator throws before the handler runs.
+		await expect(async () =>
+			remove({ data: { eventId, index: -1, link: LINK }, user }),
+		).rejects.toThrow("too_small");
+		await expect(async () =>
+			add({ data: { eventId, link: { label: "Strona", url: "" } }, user }),
+		).rejects.toThrow("invalid_format");
+		expect(await eventLinks(eventId)).toEqual([LINK]);
 	});
 });

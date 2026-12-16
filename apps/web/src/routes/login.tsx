@@ -20,7 +20,8 @@ function safePath(path: string | undefined): string | null {
 	try {
 		// `new URL`, not `URL.parse`: Safari before 18 and Chrome before 126 lack the latter.
 		const url = new URL(path, SAME_SITE);
-		return url.origin === SAME_SITE
+		// `/a/..//host` resolves to the same origin with the path `//host`.
+		return url.origin === SAME_SITE && !url.pathname.startsWith("//")
 			? url.pathname + url.search + url.hash
 			: null;
 	} catch {

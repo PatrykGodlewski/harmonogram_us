@@ -196,6 +196,8 @@ test("[F14] plik wydarzenia dla zalogowanych prowadzi do logowania i z powrotem 
 	// The way back stays on the site: a path a browser reads as another host is ignored
 	await visitor.goto("/login?redirect=/%5Cevil.invalid");
 	await expect(visitor).toHaveURL(/\/en\/my-events$/);
+	await visitor.goto("/login?redirect=/a/..//evil.invalid");
+	await expect(visitor).toHaveURL(/\/en\/my-events$/);
 });
 
 test("[F19] wystąpienie z prelegentem i plikiem jest na stronie wydarzenia @organizator", async ({

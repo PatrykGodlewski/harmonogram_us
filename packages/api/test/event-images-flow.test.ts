@@ -217,6 +217,24 @@ describe("the worker", () => {
 		error.mockRestore();
 	});
 
+	it("keeps the image when the save committed but its reply was lost", async () => {
+		const error = vi.spyOn(console, "error").mockImplementation(() => {});
+		const eventId = await newEvent();
+		const deps = pipeline({
+			save: async (id, image) => {
+				await setEventImage(id, image);
+				throw new Error("connection lost");
+			},
+		});
+		expect(await generateEventImage({ eventId, force: false }, deps)).toBe("failed");
+		expect(await imageRow(eventId)).toMatchObject({
+			status: "ready",
+			key: `event-images/${eventId}/1`,
+		});
+		expect(await recordedForDeletion(`event-images/${eventId}/1`)).toBe(false);
+		error.mockRestore();
+	});
+
 	it("records the stored image for deletion when the event is gone before saving", async () => {
 		const eventId = await newEvent();
 		const deps = pipeline({

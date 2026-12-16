@@ -4,6 +4,7 @@ import { recordStoredFileDeletion } from "@repo/db/queries/event-files";
 import {
 	failEventImage,
 	getEventImageSource,
+	getReadyEventImageKey,
 	markImagePending,
 	setEventImage,
 } from "@repo/db/queries/event-images";
@@ -78,7 +79,8 @@ export async function generateEventImage(
 	} catch (error) {
 		console.error(`[event-images] event ${job.eventId} failed:`, error);
 		await failEventImage(job.eventId, hash);
-		if (key) {
+		// A lost reply does not prove the save rolled back: keep a key the event now holds.
+		if (key && (await getReadyEventImageKey(job.eventId)) !== key) {
 			await recordStoredFileDeletion(key);
 		}
 		return "failed";
