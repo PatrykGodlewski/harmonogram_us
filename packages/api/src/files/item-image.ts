@@ -5,10 +5,7 @@ import {
 	setAgendaItemImage,
 } from "@repo/db/queries/agenda-items";
 import { DomainError } from "@repo/db/queries/domain-errors";
-import {
-	forgetStoredFileDeletions,
-	recordStoredFileDeletion,
-} from "@repo/db/queries/event-files";
+import { recordStoredFileDeletion } from "@repo/db/queries/event-files";
 import {
 	deleteObject,
 	presignDownload,
@@ -18,6 +15,7 @@ import {
 } from "../storage/s3";
 import { fileDownloadResponse, managerCanSee, visitorCanSee } from "./download";
 import { imageTypeFor, MAX_IMAGE_BYTES } from "./image-rules";
+import { removeUnsaved } from "./store";
 
 export type ItemImageDeps = {
 	config: StorageConfig | null;
@@ -61,12 +59,7 @@ export async function storeAgendaItemImage(
 	await recordStoredFileDeletion(key);
 	await deps.put(deps.config, key, bytes, contentType);
 	const config = deps.config;
-	// When the delete fails, the recorded key stays for the worker.
-	const removeStored = () =>
-		deps.remove(config, key).then(
-			() => forgetStoredFileDeletions([key]),
-			() => {},
-		);
+	const removeStored = () => removeUnsaved(deps.remove, config, key);
 	let set: boolean;
 	try {
 		set = await setAgendaItemImage(input.itemId, { key, alt: input.alt });

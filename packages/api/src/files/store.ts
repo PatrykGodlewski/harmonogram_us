@@ -75,10 +75,24 @@ export async function storeEventFile(
 			storageKey,
 		});
 	} catch (error) {
-		await deps.remove(deps.config, storageKey).then(
-			() => forgetStoredFileDeletions([storageKey]),
-			() => {},
-		);
+		await removeUnsaved(deps.remove, deps.config, storageKey);
 		throw error;
+	}
+}
+
+/**
+ * Removes an object whose row was never saved and forgets its recorded key.
+ * Never throws: when either step fails, the key stays for the worker.
+ */
+export async function removeUnsaved(
+	remove: typeof deleteObject,
+	config: StorageConfig,
+	key: string,
+): Promise<void> {
+	try {
+		await remove(config, key);
+		await forgetStoredFileDeletions([key]);
+	} catch {
+		// Left to the worker.
 	}
 }
