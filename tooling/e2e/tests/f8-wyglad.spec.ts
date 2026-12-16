@@ -186,8 +186,7 @@ test("[F8] nowy wygląd: lista wydarzeń to siatka ze wspólnymi liniami @uczest
 	// The interactive list replaces the server-rendered one; focus would be lost in the swap.
 	await expect(page.locator("[data-live-list]")).toBeVisible();
 
-	// Neighbours share one line: no gap between their layout boxes (the scroll reveal's
-	// transform aside), on one column or two.
+	// Neighbours share one line: no gap between their layout boxes, on one column or two.
 	const apart = await cards.evaluateAll((elements) => {
 		const [first, second] = elements as HTMLElement[];
 		return Math.max(
@@ -224,7 +223,7 @@ test("[F8] nowy wygląd: lista wydarzeń to siatka ze wspólnymi liniami @uczest
 		await expect(cards.nth(1)).toHaveCSS("z-index", "10");
 	}
 
-	// The first six cards stagger in; later cards keep the scroll reveal instead.
+	// The first six cards stagger in; later cards show at once.
 	const staggers = (index: number) =>
 		cards.nth(index).evaluate((card) =>
 			card
@@ -237,7 +236,6 @@ test("[F8] nowy wygląd: lista wydarzeń to siatka ze wspólnymi liniami @uczest
 		);
 	expect(await staggers(5)).toHaveLength(1);
 	expect(await staggers(6)).toEqual([]);
-	await expect(cards.nth(6).locator(".scroll-reveal")).toHaveCount(1);
 	// The contents move inside the cell; the cell itself stays put, so its lines never part.
 	const cellsMoving = await cards.evaluateAll(
 		(elements) =>
