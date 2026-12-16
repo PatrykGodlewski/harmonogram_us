@@ -2,6 +2,7 @@ import type { AuthenticatedUser } from "@repo/api/auth/user";
 import { header_login, header_logout } from "@repo/i18n/paraglide/messages";
 import { Link } from "@tanstack/react-router";
 import { Button } from "../components/button";
+import { AppearanceSettings } from "./appearance-settings";
 import { LocaleSwitcher } from "./locale-switcher";
 import { AdminLogo } from "./logo/admin-logo";
 
@@ -21,6 +22,7 @@ export function AdminHeader({ user }: AdminHeaderProps) {
 				</Link>
 
 				<div className="flex flex-wrap items-center justify-end gap-2 sm:gap-3">
+					<AppearanceSettings />
 					<LocaleSwitcher />
 					{user ? (
 						<Button asChild variant="outline" size="sm">

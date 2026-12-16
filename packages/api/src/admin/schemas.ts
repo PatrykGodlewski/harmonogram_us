@@ -30,18 +30,15 @@ export const eventIdActionSchema = z.object({
 	id: z.string().min(1),
 });
 
-/** Events per "show more" step in the panel list, and the most one request may ask for. */
-export const ADMIN_EVENT_PAGE_SIZE = 50;
-export const ADMIN_EVENT_PAGE_MAX = 500;
+/** Events shown on each numbered page in the panel list. */
+export const ADMIN_EVENT_PAGE_SIZE = 20;
 
 export const adminEventsQuerySchema = z.object({
 	sortOrder: z.enum(["asc", "desc"]).default("desc"),
-	limit: z
-		.number()
-		.int()
-		.min(1)
-		.max(ADMIN_EVENT_PAGE_MAX)
-		.default(ADMIN_EVENT_PAGE_SIZE),
+	statusFilter: z
+		.enum(["all", "draft", "published", "ended", "cancelled"])
+		.default("all"),
+	page: z.number().int().min(1).max(100_000).default(1),
 	search: z.string().trim().max(200).optional(),
 });
 

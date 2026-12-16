@@ -5,7 +5,7 @@ import { registerForEvent } from "@repo/db/queries/event-registrations";
 import { adminUrl, signInAsAdmin } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
 import { latestMessageTo } from "../fixtures/mailpit";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 test("[F7] organizator dodaje i usuwa osobę, szuka i pobiera CSV @organizator", async ({
 	page,
@@ -28,6 +28,7 @@ test("[F7] organizator dodaje i usuwa osobę, szuka i pobiera CSV @organizator",
 
 	await signInAsAdmin(page, `org-${base}`, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Zapisani");
 	const list = page.getByRole("region", { name: /Zapisani/ });
 
 	// When the organizer adds P by e-mail
@@ -45,6 +46,7 @@ test("[F7] organizator dodaje i usuwa osobę, szuka i pobiera CSV @organizator",
 	// And W joins the (now full) waitlist; removing Q promotes W
 	await registerForEvent(event.id, waiting.id, "pl");
 	await page.reload();
+	await openEventSection(page, "Zapisani");
 	const wRow = list.getByRole("listitem").filter({ hasText: `w-${base}` });
 	await expect(wRow.getByText("Lista rezerwowa")).toBeVisible();
 	await list
@@ -109,6 +111,7 @@ test("[F7] lista obecności PDF z podpisami @organizator", async ({
 
 	await signInAsAdmin(page, `org-${base}`, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Zapisani");
 	const href = await page
 		.getByRole("link", { name: "Lista obecności (PDF)" })
 		.getAttribute("href");

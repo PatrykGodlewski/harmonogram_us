@@ -19,10 +19,10 @@ services:
       ADMIN_URL: ${PUBLIC_ADMIN_URL:-https://pending.invalid}
 
   tunnel-web:
-    image: cloudflare/cloudflared@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6
+    image: cloudflare/cloudflared@sha256:cfe98613e211b393c5dd7dfd7adc4d302a16d87d7601b5f193edf343cc1e0254
     command: ["tunnel", "--no-autoupdate", "--url", "http://web:3000"]
     restart: unless-stopped
   tunnel-admin:
-    image: cloudflare/cloudflared@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6
+    image: cloudflare/cloudflared@sha256:cfe98613e211b393c5dd7dfd7adc4d302a16d87d7601b5f193edf343cc1e0254
     command: ["tunnel", "--no-autoupdate", "--url", "http://admin:3000"]
     restart: unless-stopped

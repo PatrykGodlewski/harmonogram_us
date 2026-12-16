@@ -19,7 +19,7 @@ Shared agent rules live in [AGENTS.md](../AGENTS.md). Claude imports that file t
 
 ## Product and plan context
 
-The product spec defines F1–F27, priorities, acceptance criteria, conflicts and deferred monetisation. Indico is inspiration, not a parity target. GitHub issues are in Polish; inspect current issues with `gh issue list` when relevant.
+The product spec defines features, priorities, acceptance criteria, conflicts and deferred monetisation. Indico is inspiration, not a parity target. GitHub issues are in Polish; inspect current issues with `gh issue list` when relevant.
 
 Machine-readable feature status is the generated [`status.json`](status.json): per F number, the spec status, plans, open/total checkboxes, e2e files and last-touched commit. Regenerate it with `node tooling/scripts/generate-status.mjs` after changing the spec table, a plan or an e2e file; CI runs `--check` (it ignores the history fields `revision` and `lastTouched`). It counts tracked files only, and only plans whose first line contains `(F<N>)`.
 
@@ -43,8 +43,10 @@ Planning references (not a live completion tracker):
 14. [File storage, materials (F14) and speaker files (F19)](superpowers/plans/2026-11-22-materialy.md) (plan 14; see its verification summary).
 15. [Replace ElectricSQL with polling](superpowers/plans/2026-11-22-bez-electric.md) (plan 15; see its verification summary).
 16. [Programme sessions (F33)](superpowers/plans/2026-11-22-sesje.md) (plan 16; see its verification summary).
-17. [Secure SDLC review remediation](superpowers/plans/2026-11-23-poprawki-przegladu-sdlc.md) (plan 17; in progress 23 November).
-18. Later priority-one work: profile language, campus calendar/ICS/Open Graph, accessibility and GDPR; consult the spec before planning.
+17. [Secure SDLC review remediation](superpowers/plans/2026-11-23-poprawki-przegladu-sdlc.md) (plan 17; completed 23 November).
+18. [Appearance and accessibility preferences (F37)](superpowers/plans/2026-12-14-wyglad-dostepnosc.md) (in progress).
+
+Later priority-one work: profile language, campus calendar/ICS/Open Graph, accessibility and GDPR; consult the spec before planning.
 
 Historical implementation context moved out of `CLAUDE.md`: F5 capacity/waitlist/promotion and account registrations; F6 registration email with ticket links; F11 ticket QR (`ticket_code`, scanning handled by organiser plan); F18 list/calendar agenda with parallel sessions (`layoutAgenda` in `@repo/ui/agenda`); F26 teacher-led group registration; F27 agenda-item registration. Related account/ticket/agenda work: [plan](superpowers/plans/2026-11-19-moje-zapisy-bilety-agenda.md). These are inherited implementation notes, **not a claim that tests were rerun during the documentation refactor**. Verify current code and tests before deciding what remains.
 

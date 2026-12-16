@@ -183,7 +183,7 @@ test("[F3] zakończone wydarzenie ma w panelu stan „Zakończone” @organizato
 
 	await signInAsAdmin(page, email, password);
 	await open(page, adminUrl("/pl/events"));
-	const row = page.getByRole("row").filter({ hasText: event.title });
+	const row = page.getByRole("listitem").filter({ hasText: event.title });
 	await expect(row.getByText("Zakończone")).toBeVisible();
 	await row.getByRole("link", { name: event.title }).click();
 	await expect(page.getByText("Zakończone", { exact: true })).toBeVisible();

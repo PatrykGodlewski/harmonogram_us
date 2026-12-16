@@ -6,7 +6,7 @@ import { eq } from "drizzle-orm";
 import { adminUrl, signInAsAdmin, signInByEmail } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
 import { latestMessageTo } from "../fixtures/mailpit";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 test("[F30] organizator włącza akceptację zapisów @organizator", async ({
 	page,
@@ -85,6 +85,7 @@ test("[F30] organizator akceptuje i odrzuca, uczestnicy dostają e-mail @organiz
 
 	await signInAsAdmin(page, `org-${base}`, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Zapisani");
 	await expect(page.getByText("Czekają na akceptację: 3")).toBeVisible();
 
 	const row = (email: string) =>
