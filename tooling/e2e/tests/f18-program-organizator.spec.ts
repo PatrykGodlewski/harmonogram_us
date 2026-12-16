@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { adminUrl, signInAsAdmin } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 test("[F18] organizator dodaje punkt programu do swojego wydarzenia @organizator", async ({
 	page,
@@ -17,6 +17,7 @@ test("[F18] organizator dodaje punkt programu do swojego wydarzenia @organizator
 
 	await signInAsAdmin(page, email, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Program");
 	await page.getByRole("button", { name: "Dodaj punkt" }).click();
 	const dialog = page.getByRole("dialog");
 	await dialog.getByLabel("Tytuł").fill("Wykład otwierający");
@@ -44,6 +45,7 @@ test("[F18] brak godziny zakończenia pokazuje błąd zamiast nic nie robić @or
 
 	await signInAsAdmin(page, email, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Program");
 	await page.getByRole("button", { name: "Dodaj punkt" }).click();
 	const dialog = page.getByRole("dialog");
 	await dialog.getByLabel("Tytuł").fill("Bez końca");
@@ -67,6 +69,7 @@ test("[F18] punkt programu po północy kończy się następnego dnia @organizat
 
 	await signInAsAdmin(page, email, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Program");
 	await page.getByRole("button", { name: "Dodaj punkt" }).click();
 	const dialog = page.getByRole("dialog");
 	await dialog.getByLabel("Tytuł").fill("Nocny maraton");

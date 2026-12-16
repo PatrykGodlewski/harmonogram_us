@@ -8,7 +8,7 @@ import { and, eq } from "drizzle-orm";
 import { adminUrl, signInAsAdmin } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
 import { SCANNER_TICKET_CODE } from "../fixtures/fake-camera";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 async function organizerWithEvent(base: string) {
 	const password = randomBytes(18).toString("base64url");
@@ -54,6 +54,7 @@ test("[F11] skan biletu odhacza obecność @skaner", async ({
 	});
 
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Zapisani");
 	await expect(page.getByText("Obecni: 1 / 1")).toBeVisible();
 	await expect(
 		page
@@ -73,6 +74,7 @@ test("[F11] ręczne odhaczenie i obecność w CSV @organizator", async ({
 
 	await signInAsAdmin(page, email, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Zapisani");
 	const attendance = page
 		.getByRole("listitem")
 		.filter({ hasText: `gosc-${base}` })

@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { contrastRatio, LARGE_TEXT_PAIRS, palette, TEXT_PAIRS } from "../src/palette";
+import {
+	contrastRatio,
+	DARK_TEXT_PAIRS,
+	LARGE_TEXT_PAIRS,
+	palette,
+	TEXT_PAIRS,
+	UNIVERSITY_TEXT_PAIRS,
+	universityPalette,
+} from "../src/palette";
 
 describe("brand palette", () => {
 	it("measures contrast like WCAG (white on black is 21:1)", () => {
@@ -17,4 +25,17 @@ describe("brand palette", () => {
 			expect(contrastRatio(palette[text], palette[background])).toBeGreaterThanOrEqual(3);
 		},
 	);
+
+	it.each(UNIVERSITY_TEXT_PAIRS)(
+		"university-theme text %s on %s reaches 4.5:1",
+		(text, background) => {
+			expect(
+				contrastRatio(universityPalette[text], universityPalette[background]),
+			).toBeGreaterThanOrEqual(4.5);
+		},
+	);
+
+	it.each(DARK_TEXT_PAIRS)("dark-theme text %s on %s reaches 4.5:1", (text, background) => {
+		expect(contrastRatio(text, background)).toBeGreaterThanOrEqual(4.5);
+	});
 });

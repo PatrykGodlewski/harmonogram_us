@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { type Browser, expect, type Page, test } from "@playwright/test";
 import { adminUrl, signInAsAdmin } from "../fixtures/auth";
 import { createTestUser, uniqueEmail } from "../fixtures/data";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 function warsawDateTime(days: number, time: string) {
 	const date = new Intl.DateTimeFormat("sv-SE", {
@@ -48,6 +48,7 @@ test("[F2] organizator tworzy wydarzenie, dodaje współorganizatora, obcy nie m
 	await a.waitForURL(/\/events\/[^/]+$/);
 	await a.waitForURL(/\/events\/[^/]+$/);
 	const eventPath = new URL(a.url()).pathname;
+	await openEventSection(a, "Organizatorzy");
 	const organizers = a.getByRole("region", { name: "Organizatorzy" });
 	await createTestUser(coEmail);
 	await organizers.getByLabel("E-mail współorganizatora").fill(coEmail);
@@ -57,7 +58,7 @@ test("[F2] organizator tworzy wydarzenie, dodaje współorganizatora, obcy nie m
 	// Then B sees only that event and can edit it
 	const b = await panelAs(browser, coEmail, "user");
 	await open(b, adminUrl("/pl/events"));
-	const row = b.getByRole("row").filter({ hasText: title });
+	const row = b.getByRole("listitem").filter({ hasText: title });
 	await expect(row).toHaveCount(1);
 	await row.getByRole("button", { name: "Edytuj" }).click();
 	await b.getByRole("dialog").getByLabel("Tytuł").fill(`${title} B`);

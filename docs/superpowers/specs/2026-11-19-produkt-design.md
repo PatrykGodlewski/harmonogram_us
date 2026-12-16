@@ -23,6 +23,8 @@ Data: 2026-11-19 · Status: **do akceptacji** · Jedyne źródło prawdy o tym, 
 | 2026-11-22 | Plan 15: bez ElectricSQL. Otwarte strony odświeżają dane, które już wczytują, co 15 s (lista, strona wydarzenia; zapisy tylko na liście rezerwowej), zamiast osobnej usługi synchronizacji. Mniej elementów w produkcji (bez usługi Electric i replikacji logicznej), licznik może być starszy o jeden interwał; o miejscach i tak decyduje serwer. | Decyzja użytkownika 22.11: „it seems like unecessary feature that adds a lot of complexity” → „do as you recommend”; plan `docs/superpowers/plans/2026-11-22-bez-electric.md` |
 | 2026-11-22 | Plan 13 (F23; decyzje oddane Claude): spotkania Teams. Decyzje: jedno kliknięcie w panelu zamiast zadania w tle (organizator od razu widzi link albo błąd, publikacja nadal wymaga linku), bez aktualizacji ani usuwania spotkania później (link Teams działa niezależnie od godzin). | Plan `docs/superpowers/plans/2026-11-22-teams.md` |
 
+| 2026-12-14 | F37: ustawienia wyglądu i dostępności w stronie publicznej i panelu. Obecny motyw pozostaje domyślny; użytkownik może wybrać motyw uczelniany, tryb jasny/ciemny/systemowy, wysoki kontrast, większy tekst i ograniczenie ruchu. Preferencje zapisują się lokalnie w przeglądarce. | Prośba użytkownika 14.12 |
+
 ## Kierunek produktu
 
 Kampusowe centrum wydarzeń: seminaria, wykłady gościnne, koła naukowe, samorząd, biuro karier, a później także konferencje. Aplikacja jest własna, prostsza i wygodniejsza od Indico. Indico jest tylko inspiracją. Lepiej mniej funkcji zrobionych dobrze i do końca niż wiele zrobionych w połowie.
@@ -109,6 +111,12 @@ Kryterium „gotowe” to zawsze przechodzący test e2e `[Fn] …` z widocznym s
 | F31 | Wydarzenia cykliczne | Duplikowanie co tydzień albo co miesiąc przez wybraną liczbę powtórzeń, z wyborem, co skopiować. | „co tydzień, 4 razy” tworzy cztery szkice w kolejnych tygodniach o tej samej godzinie | gotowe (21.11): co tydzień albo co miesiąc do 12 szkiców, wybór: program, organizatorzy; godzina lokalna zachowana przy zmianie czasu (`e2e/tests/f31-cykliczne.spec.ts`) |
 | F32 | Wydarzenia na zaproszenie | Wydarzenie „tylko z zaproszeniem” nie jest na liście ani w kalendarzach; widzą je organizatorzy, zapisani i osoby z linkiem zaproszenia. Organizator kopiuje link, zmienia go albo wysyła zaproszenia e-mailem. | wydarzenie na zaproszenie nie jest na liście; bez linku strona odmawia, z linkiem można się zapisać; zaproszenie e-mailem dociera z linkiem; zmieniony link przestaje działać | gotowe (21.11): wydarzenie tylko z zaproszeniem, link (kopiuj, zmień), zaproszenia e-mailem (`e2e/tests/f32-zaproszenia.spec.ts`) |
 | F33 | Sesje w harmonogramie | Program wydarzenia dzieli się na sesje (jak sesje w harmonogramie Indico): każda ma tytuł, temat (opis i kolor), miejsce oraz godziny. Organizator wchodzi do sesji i edytuje jej punkty programu; kopiuje sesję na inną godzinę i do innej sali (kopia jest niezależna). Na stronie wydarzenia sesje są nazwanymi częściami programu, w kalendarzu mają swój kolor. Zapisy bez zmian: na wydarzenie i na punkty programu. | organizator tworzy sesję, dodaje w niej punkty, kopiuje ją do innej sali i godziny, a uczestnik widzi program podzielony na sesje | gotowe (22.11): `queries/agenda-sessions.ts`, `e2e/tests/f33-sesje.spec.ts` |
+
+### Priorytet 4: indywidualny wygląd i dostępność
+
+| # | Funkcja | Co użytkownik może zrobić | Gotowe, gdy test e2e pokazuje, że… | Stan |
+|---|---|---|---|---|
+| F37 | Wygląd i dostępność | W stronie publicznej i panelu wybrać obecny lub uczelniany motyw (paleta i krój pisma), jasny/ciemny/systemowy tryb kolorów, wysoki kontrast, większy tekst i ograniczenie animacji. Ustawienia są lokalne dla przeglądarki i aplikacji. | ustawienia działają w obu aplikacjach, zmieniają widok, zachowują się po odświeżeniu i nie powodują naruszeń dostępności ani przewijania w poziomie | w trakcie (16.12): testy akceptacyjne F37 i pełne E2E przechodzą |
 
 ### Później (tylko wpis, bez planu)
 

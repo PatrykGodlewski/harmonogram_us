@@ -9,6 +9,7 @@ import {
 import { Link } from "@tanstack/react-router";
 import { LogOutIcon, UserIcon } from "lucide-react";
 import { Button } from "../components/button";
+import { AppearanceSettings } from "./appearance-settings";
 import { LocaleSwitcher } from "./locale-switcher";
 import { ClientLogo } from "./logo/client-logo";
 
@@ -28,6 +29,7 @@ export function Header({ user }: HeaderProps) {
 				</Link>
 
 				<div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-1 sm:gap-3">
+					<AppearanceSettings />
 					<LocaleSwitcher />
 					{user ? (
 						<>

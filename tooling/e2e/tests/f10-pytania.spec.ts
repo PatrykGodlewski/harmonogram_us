@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { expect, type Page, test } from "@playwright/test";
 import { adminUrl, signInAsAdmin, signInByEmail } from "../fixtures/auth";
 import { createTestEvent, createTestUser, uniqueEmail } from "../fixtures/data";
-import { open } from "../fixtures/navigation";
+import { open, openEventSection } from "../fixtures/navigation";
 
 async function addQuestion(
 	page: Page,
@@ -43,6 +43,7 @@ test("[F10] organizator dodaje pytania @organizator", async ({
 
 	await signInAsAdmin(page, email, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Pytania przy zapisie");
 	const card = page.getByRole("region", { name: "Pytania przy zapisie" });
 	await addQuestion(page, {
 		label: "Kierunek studiów",
@@ -128,6 +129,7 @@ test("[F10] wymagane pytanie blokuje zapis; odpowiedzi są na liście i w CSV @u
 	// The organiser sees the answers and gets them in the CSV
 	await signInAsAdmin(page, `org-${base}`, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Zapisani");
 	const row = page.getByRole("listitem").filter({ hasText: participant });
 	await expect(row.getByText("Kierunek studiów: Fizyka")).toBeVisible();
 	const downloadPromise = page.waitForEvent("download");
@@ -186,6 +188,7 @@ test("[F10] uczestnik i organizator zmieniają odpowiedzi @uczestnik", async ({
 	// The organiser sees it and corrects it from the list
 	await signInAsAdmin(page, `org-${base}`, password);
 	await open(page, adminUrl(`/pl/events/${event.id}`));
+	await openEventSection(page, "Zapisani");
 	const row = page
 		.getByRole("listitem")
 		.filter({ hasText: participant })
