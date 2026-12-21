@@ -49,10 +49,10 @@
     "sample:event-images": "pnpm --dir packages/api exec tsx scripts/generate-sample-event-images.ts"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
-    "lefthook": "^2.3.2",
+    "@biomejs/biome": "^2.6.11",
+    "lefthook": "^2.3.3",
     "taze": "^21.3.0",
-    "turbo": "^2.11.14"
+    "turbo": "^2.11.17"
   },
   "packageManager": "pnpm@10.33.2",
   "engines": {

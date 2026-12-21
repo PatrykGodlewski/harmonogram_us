@@ -22,8 +22,8 @@
     "@repo/router-utils": "workspace:*",
     "@repo/ui": "workspace:*",
     "@tanstack/react-form": "^1.33.6",
-    "@tanstack/react-query": "^5.108.7",
-    "@tanstack/react-query-devtools": "^5.108.7",
+    "@tanstack/react-query": "^5.108.8",
+    "@tanstack/react-query-devtools": "^5.108.8",
     "@tanstack/react-router": "^1.171.0",
     "@tanstack/react-router-ssr-query": "^1.167.3",
     "@tanstack/react-start": "^1.170.1",
@@ -37,15 +37,15 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
-    "@inlang/paraglide-js": "^3.2.2",
+    "@biomejs/biome": "^2.6.11",
+    "@inlang/paraglide-js": "^3.5.1",
     "@repo/config": "workspace:*",
     "@rolldown/plugin-babel": "^0.3.2",
     "@tailwindcss/vite": "^4.3.5",
-    "@tanstack/devtools-vite": "^0.8.7",
+    "@tanstack/devtools-vite": "^0.8.8",
     "@types/node": "^25.9.9",
     "@types/qrcode": "^1.5.6",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "autoprefixer": "^10.7.1",
@@ -53,6 +53,6 @@
     "tailwindcss": "^4.3.5",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^6.0.3",
-    "vite": "8.4.2"
+    "vite": "8.4.4"
   }
 }
