@@ -384,8 +384,8 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
       unpdf:
-        specifier: ^2.2.1
-        version: 2.2.1
+        specifier: ^3.1.0
+        version: 3.1.0
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
@@ -547,8 +547,8 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
       unpdf:
-        specifier: ^2.2.1
-        version: 2.2.1
+        specifier: ^3.1.0
+        version: 3.1.0
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@25.9.9)(vite@8.3.8(@types/node@25.9.9)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
@@ -705,8 +705,8 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
       unpdf:
-        specifier: ^2.2.1
-        version: 2.2.1
+        specifier: ^3.1.0
+        version: 3.1.0
 
 packages:
 
@@ -5075,9 +5075,8 @@ packages:
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
-  unpdf@2.2.1:
-    resolution: {integrity: sha512-tstQpe/fhxkDGY1ZtpejwnU14QZ9w0SYLo9lIZooB1zQ7QXVE4t+SBQUN/2a9+EBg9UrrO2bWlqdzV+UtoebHw==}
-    engines: {node: '>=24'}
+  unpdf@3.1.0:
+    resolution: {integrity: sha512-QR8UEfSvfKoj6dJ94p9Ao91ozcyGQlUHwYs3/ev0fYXW++WMBo7KFQYQ9VAvnDzbx+WHeaf/ZsacUaUqnWfhYg==}
     peerDependencies:
       '@napi-rs/canvas': ^0.1.69 || ^1.0.0
       pdfjs-dist: '*'
@@ -9552,7 +9551,7 @@ snapshots:
 
   undici-types@8.9.0: {}
 
-  unpdf@2.2.1: {}
+  unpdf@3.1.0: {}
 
   unplugin@2.3.11:
     dependencies:
