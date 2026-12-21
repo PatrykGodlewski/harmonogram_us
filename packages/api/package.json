@@ -45,7 +45,7 @@
     "@types/react": "^19.3.3",
     "jsqr": "^1.4.0",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "unpdf": "^2.2.1",
     "vitest": "^5.1.2"
   }
