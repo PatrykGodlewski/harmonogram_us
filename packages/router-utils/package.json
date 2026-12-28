@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@repo/i18n": "workspace:*",
-    "@tanstack/react-router": "^1.171.0"
+    "@tanstack/react-router": "^1.172.1"
   },
   "devDependencies": {
     "@repo/config": "workspace:*",
